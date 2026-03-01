@@ -4,14 +4,34 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
+
 dependencies = [
     "lightning>=2.6.1",
     "matplotlib>=3.10.8",
-    "numpy",
+    "numpy>=2.2.3",
     "scikit-learn>=1.8.0",
-    "torch",
+    "torch==2.8.0",
+    "torchvision==0.23.0+cu128",
 ]
+
+[tool.uv]
+override-dependencies = [
+    "torch==2.8.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
 
 [tool.uv.sources]
 numpy = { path = "../../htang2/toolchain-20251006/whl/numpy-2.2.3-cp312-cp312-linux_x86_64.whl" }
 torch = { path = "../../htang2/toolchain-20251006/whl/torch-2.8.0a0+gitunknown-cp312-cp312-linux_x86_64.whl" }
+torchvision = { index = "pytorch" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.4",
+    "mypy>=1.19.1",
+]
+
