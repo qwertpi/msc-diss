@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+source ~/.bashrc
 
 cd ..
-mkdir tools
+mkdir -p tools
 cd tools
 
 echo "Installing Google Cloud CLI"
@@ -14,3 +15,11 @@ rm google-cloud-cli-linux-x86_64.tar.gz
 ./google-cloud-sdk/bin/gcloud config set disable_usage_reporting False
 # We don't need to log-in, as we are downloading from public buckets
 ./google-cloud-sdk/bin/gcloud config set auth/disable_credentials True
+cd ..
+
+echo "Installing DeepSomatic"
+mkdir -p models
+cd models
+apptainer pull docker://google/deepsomatic:1.10.0-gpu
+
+echo "Finished"
