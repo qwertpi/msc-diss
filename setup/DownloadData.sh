@@ -11,5 +11,4 @@ pv GroundTruth.tar.gz | tar -xz
 rm GroundTruth.tar.gz
 mv private/groups/patenlab/jimin/data/VCF/files_to_upload/deepsomatic-training-set groundtruth_vcfs
 rm -r private
-# gcloud storage cp -r gs://deepvariant/deepsomatic-case-studies/SEQC2-S1395-truth
-
+../tools/google-cloud-sdk/bin/gcloud storage cp --manifest-path=download_log.csv gs://deepvariant/deepsomatic-case-studies/*wgs*/*_T_* gs://deepvariant/deepsomatic-case-studies/deepsomatic-wgs-case-study/*tumor* gs://deepvariant/deepsomatic-case-studies/*ont*/*Tumor* gs://deepvariant/deepsomatic-case-studies/*pac*/*tumor* .
