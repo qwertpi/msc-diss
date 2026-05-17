@@ -3,6 +3,12 @@ set -euo pipefail
 source ~/.bashrc
 
 cd ..
+
+python3 -m pip install uv
+uv venv .venv
+uv sync
+source .venv/bin/activate
+
 mkdir -p tools
 cd tools
 
@@ -21,5 +27,12 @@ echo "Installing DeepSomatic"
 mkdir -p models
 cd models
 apptainer pull docker://google/deepsomatic:1.10.0-gpu
+cd ..
 
+echo "Installing hap.py"
+cd tools
+# The docker image uses Schema 1 which is too old for apptainer to use directly
+apptainer run docker://quay.io/skopeo/stable:latest copy docker://pkrusche/hap.py docker-archive:happy.tar
+apptainer build happy.sif docker-archive:happy.tar
+rm happy.tar
 echo "Finished"
