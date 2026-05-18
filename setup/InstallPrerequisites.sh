@@ -35,4 +35,7 @@ cd tools
 apptainer run docker://quay.io/skopeo/stable:latest copy docker://pkrusche/hap.py docker-archive:happy.tar
 apptainer build happy.sif docker-archive:happy.tar
 rm happy.tar
+
+echo "Installing bcftools"
+apptainer pull bcftools.sif docker://quay.io/biocontainers/bcftools:1.23.1--hb2cee57_0
 echo "Finished"
