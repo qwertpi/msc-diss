@@ -1,0 +1,1490 @@
+saxa.inf.ed.ac.uk
+Mon May 18 09:57:16 PM BST 2026
+Running DeepSomatic chrX
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.3.2
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+
+***** Intermediate results will be written to workdir/cache_chrX in docker. ****
+
+
+***** Running the command:*****
+time seq 0 7 | parallel -q --halt 2 --line-buffer /opt/deepvariant/bin/make_examples_somatic --mode calling --ref "../data/bams/GRCh38_no_alt_analysis_set.fasta" --reads_tumor "../data/bams/FFG_IL_T_6h.bwa.dedup.bam" --examples "workdir/cache_chrX/make_examples_somatic.tfrecord@8.gz" --checkpoint "/opt/models/deepsomatic/ffpe_wgs_tumor_only" --checkpoint_json "/opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json" --regions "chrX" --task {}
+
+/tmp/Bazel.runfiles_lbylnrda/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.738698 129599298798720 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.738959 129599298798720 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.739285 129599298798720 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.777416 129599298798720 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.777577 129599298798720 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.785275 129599298798720 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.785571 129599298798720 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.785839 129599298798720 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.795001 129599298798720 make_examples_core.py:384] Task 5/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.826745 129599298798720 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.847973 129599298798720 make_examples_core.py:384] Task 5/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_0ji874o2/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.711811 134361142674560 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.712112 134361142674560 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.712621 134361142674560 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.751116 134361142674560 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.751282 134361142674560 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.760664 134361142674560 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.760982 134361142674560 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.761271 134361142674560 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.770259 134361142674560 make_examples_core.py:384] Task 6/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.804106 134361142674560 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.825470 134361142674560 make_examples_core.py:384] Task 6/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_2tdu279e/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.740844 131774232056960 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.741173 131774232056960 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.744253 131774232056960 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.783170 131774232056960 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.783321 131774232056960 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.792007 131774232056960 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.792279 131774232056960 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.792549 131774232056960 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.801567 131774232056960 make_examples_core.py:384] Task 4/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.833244 131774232056960 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.854542 131774232056960 make_examples_core.py:384] Task 4/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_tmi7xz5v/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.692366 127478491894912 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.692610 127478491894912 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.692920 127478491894912 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.727085 127478491894912 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.727253 127478491894912 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.738778 127478491894912 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.739098 127478491894912 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.739387 127478491894912 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.747545 127478491894912 make_examples_core.py:384] Task 7/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.779753 127478491894912 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.800177 127478491894912 make_examples_core.py:384] Task 7/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_2vz56ath/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.711782 133278745990272 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.712107 133278745990272 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.712615 133278745990272 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.752822 133278745990272 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.752995 133278745990272 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.762131 133278745990272 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.762446 133278745990272 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.762735 133278745990272 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.772697 133278745990272 make_examples_core.py:384] Task 2/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.805175 133278745990272 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.826254 133278745990272 make_examples_core.py:384] Task 2/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_o874o9i6/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.708400 124396772672640 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.708733 124396772672640 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.709143 124396772672640 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.749598 124396772672640 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.749762 124396772672640 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.760024 124396772672640 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.760344 124396772672640 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.760643 124396772672640 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.767633 124396772672640 make_examples_core.py:384] Task 1/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.798966 124396772672640 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.819849 124396772672640 make_examples_core.py:384] Task 1/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_cxcr92i5/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.712457 131690373719168 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.712789 131690373719168 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.713181 131690373719168 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.752821 131690373719168 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.752995 131690373719168 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.763332 131690373719168 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.763642 131690373719168 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.763964 131690373719168 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.776562 131690373719168 make_examples_core.py:384] Task 0/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.807124 131690373719168 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.827363 131690373719168 make_examples_core.py:384] Task 0/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+/tmp/Bazel.runfiles_hmdmhcju/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I0518 21:57:56.709213 139931469034624 make_examples_core.py:3855] model.example_info filename: /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.709503 139931469034624 make_examples_core.py:3859] Reading flags_for_calling from /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json
+I0518 21:57:56.710001 139931469034624 make_examples_core.py:3876] Flags for calling:
+vsc_min_fraction_indels: 0.07
+vsc_min_fraction_snps: 0.05
+population_vcfs: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.747385 139931469034624 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+W0518 21:57:56.747547 139931469034624 make_examples_core.py:485] No non-empty sample name found in the input reads. DeepVariant will use default as the sample name. You can also provide a sample name with the --sample_name argument.
+I0518 21:57:56.759344 139931469034624 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 21:57:56.759666 139931469034624 make_examples_options.py:1233] Parsing AUX Fields: []
+W0518 21:57:56.760001 139931469034624 make_examples_options.py:1284] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I0518 21:57:56.768876 139931469034624 make_examples_core.py:384] Task 3/8: Preparing inputs
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:56.799431 139931469034624 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:56.820409 139931469034624 make_examples_core.py:384] Task 3/8: Common contigs are ['chr1', 'chr2', 'chr3', 'chr4', 'chr5', 'chr6', 'chr7', 'chr8', 'chr9', 'chr10', 'chr11', 'chr12', 'chr13', 'chr14', 'chr15', 'chr16', 'chr17', 'chr18', 'chr19', 'chr20', 'chr21', 'chr22', 'chrX', 'chrY', 'chrM']
+I0518 21:57:57.420095 129599298798720 make_examples_core.py:384] Task 5/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.421203 3791039 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.535574 129599298798720 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.391839 134361142674560 make_examples_core.py:384] Task 6/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.392801 3791043 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.506406 134361142674560 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.410827 131774232056960 make_examples_core.py:384] Task 4/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.411936 3791040 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.525705 131774232056960 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.362276 127478491894912 make_examples_core.py:384] Task 7/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.364652 3791041 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.476619 127478491894912 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.397294 133278745990272 make_examples_core.py:384] Task 2/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.398492 3791038 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.511606 133278745990272 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.387725 124396772672640 make_examples_core.py:384] Task 1/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.388835 3791036 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.501513 124396772672640 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.395761 131690373719168 make_examples_core.py:384] Task 0/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.396874 3791042 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.508805 131690373719168 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.382097 139931469034624 make_examples_core.py:384] Task 3/8: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1779137877.383230 3791037 sam_reader.cc:997] Setting HTS_OPT_BLOCK_SIZE to 134217728
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.496929 139931469034624 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.734091 129599298798720 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.744305 129599298798720 make_examples_core.py:384] Task 5/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00005-of-00008.gz
+I0518 21:57:57.744415 129599298798720 make_examples_core.py:384] Task 5/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.718195 134361142674560 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.729027 134361142674560 make_examples_core.py:384] Task 6/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00006-of-00008.gz
+I0518 21:57:57.729144 134361142674560 make_examples_core.py:384] Task 6/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.726123 131774232056960 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.738922 131774232056960 make_examples_core.py:384] Task 4/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00004-of-00008.gz
+I0518 21:57:57.739060 131774232056960 make_examples_core.py:384] Task 4/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.681500 127478491894912 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.694248 127478491894912 make_examples_core.py:384] Task 7/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00007-of-00008.gz
+I0518 21:57:57.694384 127478491894912 make_examples_core.py:384] Task 7/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.718792 133278745990272 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.730687 133278745990272 make_examples_core.py:384] Task 2/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00002-of-00008.gz
+I0518 21:57:57.730797 133278745990272 make_examples_core.py:384] Task 2/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.700630 124396772672640 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.715525 124396772672640 make_examples_core.py:384] Task 1/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00001-of-00008.gz
+I0518 21:57:57.715661 124396772672640 make_examples_core.py:384] Task 1/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.712813 131690373719168 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.725749 131690373719168 make_examples_core.py:384] Task 0/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00000-of-00008.gz
+I0518 21:57:57.725883 131690373719168 make_examples_core.py:384] Task 0/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: ../data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+I0518 21:57:57.702018 139931469034624 genomics_reader.py:223] Reading ../data/bams/FFG_IL_T_6h.bwa.dedup.bam with NativeSamReader
+I0518 21:57:57.717692 139931469034624 make_examples_core.py:384] Task 3/8: Writing examples to workdir/cache_chrX/make_examples_somatic.tfrecord-00003-of-00008.gz
+I0518 21:57:57.717842 139931469034624 make_examples_core.py:384] Task 3/8: Overhead for preparing inputs: 0 seconds
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.230509 129599298798720 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.230889 129599298798720 make_examples_core.py:384] Task 5/8: 0 candidates (0 examples) [1.49s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.265168 134361142674560 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.265519 134361142674560 make_examples_core.py:384] Task 6/8: 0 candidates (0 examples) [1.54s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.227656 131774232056960 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.228040 131774232056960 make_examples_core.py:384] Task 4/8: 0 candidates (0 examples) [1.49s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.230172 127478491894912 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.230557 127478491894912 make_examples_core.py:384] Task 7/8: 0 candidates (0 examples) [1.54s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.236519 133278745990272 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.236876 133278745990272 make_examples_core.py:384] Task 2/8: 0 candidates (0 examples) [1.51s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.259589 124396772672640 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.259957 124396772672640 make_examples_core.py:384] Task 1/8: 0 candidates (0 examples) [1.54s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.258438 131690373719168 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.258803 131690373719168 make_examples_core.py:384] Task 0/8: 0 candidates (0 examples) [1.53s elapsed]
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz.tbi
+I0518 21:57:59.266347 139931469034624 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/AF_ilmn_PON_DeepVariant.GRCh38.AF0.05.vcf.gz with NativeVcfReader
+I0518 21:57:59.266711 139931469034624 make_examples_core.py:384] Task 3/8: 0 candidates (0 examples) [1.55s elapsed]
+I0518 21:58:34.594441 133278745990272 make_examples_core.py:384] Task 2/8: 2006 candidates (2159 examples) [35.36s elapsed]
+I0518 21:58:36.300086 131690373719168 make_examples_core.py:384] Task 0/8: 2007 candidates (2129 examples) [37.04s elapsed]
+I0518 21:58:37.976045 131774232056960 make_examples_core.py:384] Task 4/8: 2004 candidates (2199 examples) [38.75s elapsed]
+I0518 21:58:38.522233 124396772672640 make_examples_core.py:384] Task 1/8: 2006 candidates (2198 examples) [39.26s elapsed]
+I0518 21:58:38.988721 139931469034624 make_examples_core.py:384] Task 3/8: 2005 candidates (2190 examples) [39.72s elapsed]
+I0518 21:58:40.073424 127478491894912 make_examples_core.py:384] Task 7/8: 2007 candidates (2189 examples) [40.84s elapsed]
+I0518 21:58:40.812517 134361142674560 make_examples_core.py:384] Task 6/8: 2003 candidates (2167 examples) [41.55s elapsed]
+I0518 21:58:42.121089 129599298798720 make_examples_core.py:384] Task 5/8: 2023 candidates (2203 examples) [42.89s elapsed]
+I0518 21:59:23.829435 133278745990272 make_examples_core.py:384] Task 2/8: 4000 candidates (4280 examples) [49.23s elapsed]
+I0518 21:59:30.618228 131774232056960 make_examples_core.py:384] Task 4/8: 4000 candidates (4353 examples) [52.64s elapsed]
+I0518 21:59:30.390201 131690373719168 make_examples_core.py:384] Task 0/8: 4001 candidates (4231 examples) [54.09s elapsed]
+I0518 21:59:33.972375 134361142674560 make_examples_core.py:384] Task 6/8: 4000 candidates (4320 examples) [53.16s elapsed]
+I0518 21:59:34.603235 139931469034624 make_examples_core.py:384] Task 3/8: 4001 candidates (4324 examples) [55.61s elapsed]
+I0518 21:59:36.463696 129599298798720 make_examples_core.py:384] Task 5/8: 4031 candidates (4338 examples) [54.34s elapsed]
+I0518 21:59:38.118919 124396772672640 make_examples_core.py:384] Task 1/8: 4006 candidates (4329 examples) [59.60s elapsed]
+I0518 21:59:38.642143 127478491894912 make_examples_core.py:384] Task 7/8: 4000 candidates (4314 examples) [58.57s elapsed]
+I0518 22:00:06.325855 133278745990272 make_examples_core.py:384] Task 2/8: 6003 candidates (6373 examples) [42.50s elapsed]
+I0518 22:00:07.526255 131774232056960 make_examples_core.py:384] Task 4/8: 6002 candidates (6456 examples) [36.91s elapsed]
+I0518 22:00:08.349616 131690373719168 make_examples_core.py:384] Task 0/8: 6000 candidates (6335 examples) [37.96s elapsed]
+I0518 22:00:11.208215 129599298798720 make_examples_core.py:384] Task 5/8: 6002 candidates (6426 examples) [34.74s elapsed]
+I0518 22:00:11.557818 139931469034624 make_examples_core.py:384] Task 3/8: 6000 candidates (6401 examples) [36.95s elapsed]
+I0518 22:00:12.433370 134361142674560 make_examples_core.py:384] Task 6/8: 6000 candidates (6407 examples) [38.46s elapsed]
+I0518 22:00:14.224289 127478491894912 make_examples_core.py:384] Task 7/8: 6011 candidates (6423 examples) [35.58s elapsed]
+I0518 22:00:14.363831 124396772672640 make_examples_core.py:384] Task 1/8: 6025 candidates (6483 examples) [36.24s elapsed]
+I0518 22:00:35.921549 133278745990272 make_examples_core.py:384] Task 2/8: 8000 candidates (8437 examples) [29.60s elapsed]
+I0518 22:00:35.960452 131690373719168 make_examples_core.py:384] Task 0/8: 8000 candidates (8399 examples) [27.61s elapsed]
+I0518 22:00:38.070187 131774232056960 make_examples_core.py:384] Task 4/8: 8005 candidates (8545 examples) [30.54s elapsed]
+I0518 22:00:41.775291 129599298798720 make_examples_core.py:384] Task 5/8: 8001 candidates (8490 examples) [30.57s elapsed]
+I0518 22:00:41.159415 139931469034624 make_examples_core.py:384] Task 3/8: 8001 candidates (8450 examples) [29.60s elapsed]
+I0518 22:00:42.310374 124396772672640 make_examples_core.py:384] Task 1/8: 8001 candidates (8534 examples) [27.95s elapsed]
+I0518 22:00:42.541178 134361142674560 make_examples_core.py:384] Task 6/8: 8001 candidates (8515 examples) [30.11s elapsed]
+I0518 22:00:44.089013 127478491894912 make_examples_core.py:384] Task 7/8: 8002 candidates (8477 examples) [29.86s elapsed]
+I0518 22:01:03.711030 131690373719168 make_examples_core.py:384] Task 0/8: 10004 candidates (10473 examples) [27.75s elapsed]
+I0518 22:01:05.214479 133278745990272 make_examples_core.py:384] Task 2/8: 10002 candidates (10531 examples) [29.29s elapsed]
+I0518 22:01:06.813409 131774232056960 make_examples_core.py:384] Task 4/8: 10001 candidates (10601 examples) [28.74s elapsed]
+I0518 22:01:09.523672 124396772672640 make_examples_core.py:384] Task 1/8: 10002 candidates (10613 examples) [27.21s elapsed]
+I0518 22:01:09.571934 139931469034624 make_examples_core.py:384] Task 3/8: 10001 candidates (10553 examples) [28.41s elapsed]
+I0518 22:01:10.637989 134361142674560 make_examples_core.py:384] Task 6/8: 10001 candidates (10616 examples) [28.10s elapsed]
+I0518 22:01:10.734794 129599298798720 make_examples_core.py:384] Task 5/8: 10002 candidates (10569 examples) [28.96s elapsed]
+I0518 22:01:14.128910 127478491894912 make_examples_core.py:384] Task 7/8: 10000 candidates (10575 examples) [30.04s elapsed]
+I0518 22:01:33.645766 131690373719168 make_examples_core.py:384] Task 0/8: 12002 candidates (12568 examples) [29.93s elapsed]
+I0518 22:01:34.430433 133278745990272 make_examples_core.py:384] Task 2/8: 12000 candidates (12598 examples) [29.22s elapsed]
+I0518 22:01:39.201764 131774232056960 make_examples_core.py:384] Task 4/8: 12000 candidates (12678 examples) [32.39s elapsed]
+I0518 22:01:39.887639 139931469034624 make_examples_core.py:384] Task 3/8: 12004 candidates (12622 examples) [30.32s elapsed]
+I0518 22:01:40.405606 134361142674560 make_examples_core.py:384] Task 6/8: 12004 candidates (12701 examples) [29.77s elapsed]
+I0518 22:01:40.831354 129599298798720 make_examples_core.py:384] Task 5/8: 12005 candidates (12646 examples) [30.10s elapsed]
+I0518 22:01:41.855777 124396772672640 make_examples_core.py:384] Task 1/8: 12000 candidates (12701 examples) [32.33s elapsed]
+I0518 22:01:42.525417 127478491894912 make_examples_core.py:384] Task 7/8: 12006 candidates (12661 examples) [28.40s elapsed]
+I0518 22:02:00.546687 131690373719168 make_examples_core.py:384] Task 0/8: 14006 candidates (14641 examples) [26.90s elapsed]
+I0518 22:02:01.855490 133278745990272 make_examples_core.py:384] Task 2/8: 14000 candidates (14700 examples) [27.42s elapsed]
+I0518 22:02:05.803848 139931469034624 make_examples_core.py:384] Task 3/8: 14000 candidates (14727 examples) [25.92s elapsed]
+I0518 22:02:06.312645 131774232056960 make_examples_core.py:384] Task 4/8: 14005 candidates (14779 examples) [27.11s elapsed]
+I0518 22:02:06.660879 129599298798720 make_examples_core.py:384] Task 5/8: 14000 candidates (14727 examples) [25.83s elapsed]
+I0518 22:02:07.407943 124396772672640 make_examples_core.py:384] Task 1/8: 14002 candidates (14775 examples) [25.55s elapsed]
+I0518 22:02:07.672998 134361142674560 make_examples_core.py:384] Task 6/8: 14001 candidates (14787 examples) [27.27s elapsed]
+I0518 22:02:07.680865 127478491894912 make_examples_core.py:384] Task 7/8: 14010 candidates (14759 examples) [25.16s elapsed]
+I0518 22:02:27.835954 131690373719168 make_examples_core.py:384] Task 0/8: 16000 candidates (16705 examples) [27.29s elapsed]
+I0518 22:02:29.705780 133278745990272 make_examples_core.py:384] Task 2/8: 16000 candidates (16761 examples) [27.85s elapsed]
+I0518 22:02:32.730317 131774232056960 make_examples_core.py:384] Task 4/8: 16000 candidates (16843 examples) [26.42s elapsed]
+I0518 22:02:34.300961 129599298798720 make_examples_core.py:384] Task 5/8: 16001 candidates (16808 examples) [27.64s elapsed]
+I0518 22:02:34.047097 127478491894912 make_examples_core.py:384] Task 7/8: 16001 candidates (16811 examples) [26.37s elapsed]
+I0518 22:02:34.025935 139931469034624 make_examples_core.py:384] Task 3/8: 16007 candidates (16790 examples) [28.22s elapsed]
+I0518 22:02:34.686008 134361142674560 make_examples_core.py:384] Task 6/8: 16029 candidates (16882 examples) [27.01s elapsed]
+I0518 22:02:38.038774 124396772672640 make_examples_core.py:384] Task 1/8: 16002 candidates (16826 examples) [30.63s elapsed]
+I0518 22:02:57.231523 131690373719168 make_examples_core.py:384] Task 0/8: 18000 candidates (18765 examples) [29.40s elapsed]
+I0518 22:02:57.926199 133278745990272 make_examples_core.py:384] Task 2/8: 18001 candidates (18841 examples) [28.22s elapsed]
+I0518 22:03:00.387799 131774232056960 make_examples_core.py:384] Task 4/8: 18000 candidates (19049 examples) [27.66s elapsed]
+I0518 22:03:00.363281 127478491894912 make_examples_core.py:384] Task 7/8: 18000 candidates (18905 examples) [26.32s elapsed]
+I0518 22:03:00.522721 139931469034624 make_examples_core.py:384] Task 3/8: 18006 candidates (18828 examples) [26.50s elapsed]
+I0518 22:03:01.352969 129599298798720 make_examples_core.py:384] Task 5/8: 18003 candidates (18844 examples) [27.05s elapsed]
+I0518 22:03:02.559492 134361142674560 make_examples_core.py:384] Task 6/8: 18001 candidates (18949 examples) [27.87s elapsed]
+I0518 22:03:04.057024 124396772672640 make_examples_core.py:384] Task 1/8: 18001 candidates (18900 examples) [26.02s elapsed]
+I0518 22:03:24.656375 129599298798720 make_examples_core.py:384] Task 5/8: 20000 candidates (20908 examples) [23.30s elapsed]
+I0518 22:03:24.251003 133278745990272 make_examples_core.py:384] Task 2/8: 20005 candidates (20934 examples) [26.32s elapsed]
+I0518 22:03:24.681741 131690373719168 make_examples_core.py:384] Task 0/8: 20000 candidates (20861 examples) [27.45s elapsed]
+I0518 22:03:25.237340 131774232056960 make_examples_core.py:384] Task 4/8: 20000 candidates (21094 examples) [24.85s elapsed]
+I0518 22:03:25.548212 127478491894912 make_examples_core.py:384] Task 7/8: 20000 candidates (20957 examples) [25.18s elapsed]
+I0518 22:03:26.937824 139931469034624 make_examples_core.py:384] Task 3/8: 20004 candidates (20892 examples) [26.41s elapsed]
+I0518 22:03:28.134124 124396772672640 make_examples_core.py:384] Task 1/8: 20000 candidates (20966 examples) [24.08s elapsed]
+I0518 22:03:28.555954 134361142674560 make_examples_core.py:384] Task 6/8: 20000 candidates (21005 examples) [26.00s elapsed]
+I0518 22:03:47.050069 133278745990272 make_examples_core.py:384] Task 2/8: 22002 candidates (22975 examples) [22.80s elapsed]
+I0518 22:03:47.644806 129599298798720 make_examples_core.py:384] Task 5/8: 22003 candidates (22978 examples) [22.99s elapsed]
+I0518 22:03:47.709914 127478491894912 make_examples_core.py:384] Task 7/8: 22003 candidates (23002 examples) [22.16s elapsed]
+I0518 22:03:49.323053 131774232056960 make_examples_core.py:384] Task 4/8: 22000 candidates (23163 examples) [24.09s elapsed]
+I0518 22:03:49.893037 131690373719168 make_examples_core.py:384] Task 0/8: 22006 candidates (22904 examples) [25.21s elapsed]
+I0518 22:03:50.711045 139931469034624 make_examples_core.py:384] Task 3/8: 22000 candidates (22933 examples) [23.77s elapsed]
+I0518 22:03:53.108010 124396772672640 make_examples_core.py:384] Task 1/8: 22000 candidates (23032 examples) [24.97s elapsed]
+I0518 22:03:53.760542 134361142674560 make_examples_core.py:384] Task 6/8: 22004 candidates (23077 examples) [25.20s elapsed]
+I0518 22:04:24.813622 127478491894912 make_examples_core.py:384] Task 7/8: 24002 candidates (25101 examples) [37.10s elapsed]
+I0518 22:04:24.233229 133278745990272 make_examples_core.py:384] Task 2/8: 24000 candidates (25052 examples) [37.18s elapsed]
+I0518 22:04:25.809964 129599298798720 make_examples_core.py:384] Task 5/8: 24000 candidates (25087 examples) [38.16s elapsed]
+I0518 22:04:26.074117 131774232056960 make_examples_core.py:384] Task 4/8: 24002 candidates (25248 examples) [36.75s elapsed]
+I0518 22:04:30.349590 131690373719168 make_examples_core.py:384] Task 0/8: 24002 candidates (24990 examples) [40.46s elapsed]
+I0518 22:04:32.472844 139931469034624 make_examples_core.py:384] Task 3/8: 24000 candidates (25033 examples) [41.76s elapsed]
+I0518 22:04:33.064555 124396772672640 make_examples_core.py:384] Task 1/8: 24002 candidates (25159 examples) [39.96s elapsed]
+I0518 22:04:37.004776 134361142674560 make_examples_core.py:384] Task 6/8: 24001 candidates (25167 examples) [43.24s elapsed]
+I0518 22:05:09.043341 133278745990272 make_examples_core.py:384] Task 2/8: 26010 candidates (27197 examples) [44.81s elapsed]
+I0518 22:05:10.396889 127478491894912 make_examples_core.py:384] Task 7/8: 26000 candidates (27222 examples) [45.58s elapsed]
+I0518 22:05:13.826224 131774232056960 make_examples_core.py:384] Task 4/8: 26001 candidates (27355 examples) [47.75s elapsed]
+I0518 22:05:13.987552 129599298798720 make_examples_core.py:384] Task 5/8: 26001 candidates (27223 examples) [48.18s elapsed]
+I0518 22:05:19.895731 131690373719168 make_examples_core.py:384] Task 0/8: 26007 candidates (27084 examples) [49.55s elapsed]
+I0518 22:05:20.985973 139931469034624 make_examples_core.py:384] Task 3/8: 26001 candidates (27127 examples) [48.51s elapsed]
+I0518 22:05:22.614638 124396772672640 make_examples_core.py:384] Task 1/8: 26005 candidates (27280 examples) [49.55s elapsed]
+I0518 22:05:28.960350 134361142674560 make_examples_core.py:384] Task 6/8: 26001 candidates (27268 examples) [51.96s elapsed]
+I0518 22:05:57.079633 133278745990272 make_examples_core.py:384] Task 2/8: 28002 candidates (29319 examples) [48.04s elapsed]
+I0518 22:06:05.063155 131774232056960 make_examples_core.py:384] Task 4/8: 28001 candidates (29480 examples) [51.24s elapsed]
+I0518 22:06:06.666940 127478491894912 make_examples_core.py:384] Task 7/8: 28005 candidates (29329 examples) [56.27s elapsed]
+I0518 22:06:09.073595 129599298798720 make_examples_core.py:384] Task 5/8: 28007 candidates (29374 examples) [55.09s elapsed]
+I0518 22:06:11.315688 131690373719168 make_examples_core.py:384] Task 0/8: 28000 candidates (29173 examples) [51.42s elapsed]
+I0518 22:06:15.039753 139931469034624 make_examples_core.py:384] Task 3/8: 28001 candidates (29253 examples) [54.05s elapsed]
+I0518 22:06:15.922339 124396772672640 make_examples_core.py:384] Task 1/8: 28000 candidates (29393 examples) [53.31s elapsed]
+I0518 22:06:23.211207 134361142674560 make_examples_core.py:384] Task 6/8: 28000 candidates (29409 examples) [54.25s elapsed]
+I0518 22:06:53.719594 133278745990272 make_examples_core.py:384] Task 2/8: 30000 candidates (31403 examples) [56.64s elapsed]
+I0518 22:06:55.330153 131774232056960 make_examples_core.py:384] Task 4/8: 30025 candidates (31634 examples) [50.27s elapsed]
+I0518 22:06:58.283622 127478491894912 make_examples_core.py:384] Task 7/8: 30003 candidates (31460 examples) [51.62s elapsed]
+I0518 22:06:58.527792 129599298798720 make_examples_core.py:384] Task 5/8: 30003 candidates (31486 examples) [49.45s elapsed]
+I0518 22:07:03.260160 139931469034624 make_examples_core.py:384] Task 3/8: 30001 candidates (31368 examples) [48.22s elapsed]
+I0518 22:07:04.846486 124396772672640 make_examples_core.py:384] Task 1/8: 30006 candidates (31539 examples) [48.92s elapsed]
+I0518 22:07:07.127309 131690373719168 make_examples_core.py:384] Task 0/8: 30002 candidates (31265 examples) [55.81s elapsed]
+I0518 22:07:18.771343 134361142674560 make_examples_core.py:384] Task 6/8: 30013 candidates (31531 examples) [55.56s elapsed]
+I0518 22:07:46.255146 133278745990272 make_examples_core.py:384] Task 2/8: 32000 candidates (33552 examples) [52.54s elapsed]
+I0518 22:07:47.777271 129599298798720 make_examples_core.py:384] Task 5/8: 32002 candidates (33612 examples) [49.25s elapsed]
+I0518 22:07:47.548369 131774232056960 make_examples_core.py:384] Task 4/8: 32000 candidates (33728 examples) [52.22s elapsed]
+I0518 22:07:48.881643 127478491894912 make_examples_core.py:384] Task 7/8: 32005 candidates (33569 examples) [50.60s elapsed]
+I0518 22:07:50.862054 139931469034624 make_examples_core.py:384] Task 3/8: 32000 candidates (33498 examples) [47.60s elapsed]
+I0518 22:07:54.099134 131690373719168 make_examples_core.py:384] Task 0/8: 32001 candidates (33392 examples) [46.97s elapsed]
+I0518 22:07:55.144615 124396772672640 make_examples_core.py:384] Task 1/8: 32003 candidates (33666 examples) [50.30s elapsed]
+I0518 22:08:10.709275 134361142674560 make_examples_core.py:384] Task 6/8: 32001 candidates (33671 examples) [51.94s elapsed]
+I0518 22:08:35.148643 133278745990272 make_examples_core.py:384] Task 2/8: 34004 candidates (35663 examples) [48.89s elapsed]
+I0518 22:08:39.708961 131774232056960 make_examples_core.py:384] Task 4/8: 34003 candidates (35839 examples) [52.16s elapsed]
+I0518 22:08:43.327756 129599298798720 make_examples_core.py:384] Task 5/8: 34000 candidates (35734 examples) [55.55s elapsed]
+I0518 22:08:43.164807 131690373719168 make_examples_core.py:384] Task 0/8: 34001 candidates (35528 examples) [49.07s elapsed]
+I0518 22:08:44.714871 139931469034624 make_examples_core.py:384] Task 3/8: 34006 candidates (35652 examples) [53.85s elapsed]
+I0518 22:08:45.965853 127478491894912 make_examples_core.py:384] Task 7/8: 34002 candidates (35734 examples) [57.08s elapsed]
+I0518 22:08:47.038363 124396772672640 make_examples_core.py:384] Task 1/8: 34001 candidates (35796 examples) [51.89s elapsed]
+I0518 22:09:01.440798 134361142674560 make_examples_core.py:384] Task 6/8: 34004 candidates (35797 examples) [50.73s elapsed]
+I0518 22:09:24.122394 133278745990272 make_examples_core.py:384] Task 2/8: 36002 candidates (37785 examples) [48.97s elapsed]
+I0518 22:09:24.802598 131774232056960 make_examples_core.py:384] Task 4/8: 36002 candidates (37970 examples) [45.09s elapsed]
+I0518 22:09:27.607272 131690373719168 make_examples_core.py:384] Task 0/8: 36005 candidates (37650 examples) [44.44s elapsed]
+I0518 22:09:28.990801 139931469034624 make_examples_core.py:384] Task 3/8: 36001 candidates (37735 examples) [44.28s elapsed]
+I0518 22:09:32.466070 129599298798720 make_examples_core.py:384] Task 5/8: 36000 candidates (37845 examples) [49.14s elapsed]
+I0518 22:09:32.571537 127478491894912 make_examples_core.py:384] Task 7/8: 36004 candidates (37861 examples) [46.61s elapsed]
+I0518 22:09:35.786761 124396772672640 make_examples_core.py:384] Task 1/8: 36005 candidates (37892 examples) [48.75s elapsed]
+I0518 22:09:45.775477 134361142674560 make_examples_core.py:384] Task 6/8: 36011 candidates (37949 examples) [44.33s elapsed]
+I0518 22:10:10.529262 133278745990272 make_examples_core.py:384] Task 2/8: 38000 candidates (39878 examples) [46.41s elapsed]
+I0518 22:10:13.738537 131774232056960 make_examples_core.py:384] Task 4/8: 38001 candidates (40069 examples) [48.94s elapsed]
+I0518 22:10:14.512182 131690373719168 make_examples_core.py:384] Task 0/8: 38000 candidates (39766 examples) [46.90s elapsed]
+I0518 22:10:19.052881 139931469034624 make_examples_core.py:384] Task 3/8: 38000 candidates (39852 examples) [50.06s elapsed]
+I0518 22:10:20.902519 129599298798720 make_examples_core.py:384] Task 5/8: 38000 candidates (39980 examples) [48.44s elapsed]
+I0518 22:10:22.933009 127478491894912 make_examples_core.py:384] Task 7/8: 38011 candidates (39949 examples) [50.36s elapsed]
+I0518 22:10:24.909628 124396772672640 make_examples_core.py:384] Task 1/8: 38000 candidates (40012 examples) [49.12s elapsed]
+I0518 22:10:32.736357 134361142674560 make_examples_core.py:384] Task 6/8: 38011 candidates (40082 examples) [46.96s elapsed]
+I0518 22:10:43.253758 131774232056960 make_examples_core.py:384] Task 4/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00004-of-00008.gz.example_info.json
+I0518 22:10:43.254061 131774232056960 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:43.254122 131774232056960 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:43.259047 131774232056960 make_examples_core.py:384] Task 4/8: Summary stats:
+	39115 candidate variants found
+	41262 examples written
+I0518 22:10:43.122923 133278745990272 make_examples_core.py:384] Task 2/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00002-of-00008.gz.example_info.json
+I0518 22:10:43.123230 133278745990272 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:43.123287 133278745990272 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:43.129522 133278745990272 make_examples_core.py:384] Task 2/8: Summary stats:
+	39244 candidate variants found
+	41168 examples written
+I0518 22:10:43.168149 139931469034624 make_examples_core.py:384] Task 3/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00003-of-00008.gz.example_info.json
+I0518 22:10:43.168304 139931469034624 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:43.168356 139931469034624 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:43.173282 139931469034624 make_examples_core.py:384] Task 3/8: Summary stats:
+	38899 candidate variants found
+	40795 examples written
+I0518 22:10:44.055918 129599298798720 make_examples_core.py:384] Task 5/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00005-of-00008.gz.example_info.json
+I0518 22:10:44.056108 129599298798720 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:44.056158 129599298798720 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:44.060558 129599298798720 make_examples_core.py:384] Task 5/8: Summary stats:
+	38964 candidate variants found
+	40983 examples written
+I0518 22:10:44.256219 127478491894912 make_examples_core.py:384] Task 7/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00007-of-00008.gz.example_info.json
+I0518 22:10:44.256350 127478491894912 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:44.256389 127478491894912 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:44.260419 127478491894912 make_examples_core.py:384] Task 7/8: Summary stats:
+	39015 candidate variants found
+	40985 examples written
+I0518 22:10:44.273194 124396772672640 make_examples_core.py:384] Task 1/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00001-of-00008.gz.example_info.json
+I0518 22:10:44.273397 124396772672640 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:44.273439 124396772672640 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:44.278066 124396772672640 make_examples_core.py:384] Task 1/8: Summary stats:
+	38797 candidate variants found
+	40841 examples written
+I0518 22:10:45.704937 131690373719168 make_examples_core.py:384] Task 0/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00000-of-00008.gz.example_info.json
+I0518 22:10:45.705072 131690373719168 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:45.705110 131690373719168 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:45.709361 131690373719168 make_examples_core.py:384] Task 0/8: Summary stats:
+	39487 candidate variants found
+	41347 examples written
+I0518 22:10:46.262816 134361142674560 make_examples_core.py:384] Task 6/8: Writing example info to workdir/cache_chrX/make_examples_somatic.tfrecord-00006-of-00008.gz.example_info.json
+I0518 22:10:46.262961 134361142674560 make_examples_core.py:3764] example_shape = [100, 221, 8]
+I0518 22:10:46.262999 134361142674560 make_examples_core.py:3765] example_channels = [1, 2, 3, 4, 5, 6, 19, 8]
+I0518 22:10:46.266934 134361142674560 make_examples_core.py:384] Task 6/8: Summary stats:
+	38625 candidate variants found
+	40740 examples written
+
+real	13m3.878s
+user	100m5.998s
+sys	0m32.343s
+
+***** Running the command:*****
+time /opt/deepvariant/bin/call_variants --outfile "workdir/cache_chrX/call_variants_output.tfrecord.gz" --examples "workdir/cache_chrX/make_examples_somatic.tfrecord@8.gz" --checkpoint "/opt/models/deepsomatic/ffpe_wgs_tumor_only"
+
+I0518 22:10:51.575290 127316829226112 call_variants.py:1058] call_variants: env = {'PYTHONPATH': '/tmp/Bazel.runfiles_vrasv5yk/runfiles:/tmp/Bazel.runfiles_vrasv5yk/runfiles/com_google_protobuf/python:/tmp/Bazel.runfiles_vrasv5yk/runfiles/absl_py:/tmp/Bazel.runfiles_vrasv5yk/runfiles/bazel_tools:/tmp/Bazel.runfiles_vrasv5yk/runfiles/com_google_deepvariant:/tmp/Bazel.runfiles_vrasv5yk/runfiles/com_google_protobuf:/tmp/Bazel.runfiles_vrasv5yk/runfiles/six_archive', 'RUNFILES_DIR': '/tmp/Bazel.runfiles_vrasv5yk/runfiles', 'PYTHONSAFEPATH': '1', 'SHELL': '/bin/bash', 'XPRINTER': 'xp_ps_spooldir_tmp_Xprintjobs', 'NV_LIBCUBLAS_VERSION': '12.3.4.1-1', 'NVIDIA_VISIBLE_DEVICES': 'all', 'NV_NVML_DEV_VERSION': '12.3.101-1', 'NV_CUDNN_PACKAGE_NAME': 'libcudnn9-cuda-12', 'SLURM_JOB_USER': 's2889856', 'SLURM_TASKS_PER_NODE': '1', 'SLURM_JOB_UID': '3294501', 'NV_LIBNCCL_DEV_PACKAGE': 'libnccl-dev=2.20.3-1+cuda12.3', 'SLURM_TASK_PID': '3790846', 'NV_LIBNCCL_DEV_PACKAGE_VERSION': '2.20.3-1', 'SshAgent': '/usr/bin/ssh-agent', 'SLURM_ARRAY_TASK_STEP': '1', 'SLURM_LOCALID': '0', 'SLURM_SUBMIT_DIR': '/home/s2889856/diss-code/models', 'HOSTNAME': 'saxa', 'PYTHON_VERSION': '3.10', 'SINGULARITY_NAME': 'deepsomatic_1.10.0-gpu.sif', 'SLURMD_NODENAME': 'saxa', 'SLURM_JOB_START_TIME': '1779137836', 'HYDRA_LAUNCHER_EXTRA_ARGS': '--external-launcher', 'LC_ADDRESS': 'en_GB.UTF-8', 'NVIDIA_REQUIRE_CUDA': 'cuda>=12.3 brand=tesla,driver>=470,driver<471 brand=unknown,driver>=470,driver<471 brand=nvidia,driver>=470,driver<471 brand=nvidiartx,driver>=470,driver<471 brand=geforce,driver>=470,driver<471 brand=geforcertx,driver>=470,driver<471 brand=quadro,driver>=470,driver<471 brand=quadrortx,driver>=470,driver<471 brand=titan,driver>=470,driver<471 brand=titanrtx,driver>=470,driver<471 brand=tesla,driver>=525,driver<526 brand=unknown,driver>=525,driver<526 brand=nvidia,driver>=525,driver<526 brand=nvidiartx,driver>=525,driver<526 brand=geforce,driver>=525,driver<526 brand=geforcertx,driver>=525,driver<526 brand=quadro,driver>=525,driver<526 brand=quadrortx,driver>=525,driver<526 brand=titan,driver>=525,driver<526 brand=titanrtx,driver>=525,driver<526 brand=tesla,driver>=535,driver<536 brand=unknown,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=geforce,driver>=535,driver<536 brand=geforcertx,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=titan,driver>=535,driver<536 brand=titanrtx,driver>=535,driver<536', 'LC_NAME': 'en_GB.UTF-8', 'NV_LIBCUBLAS_DEV_PACKAGE': 'libcublas-dev-12-3=12.3.4.1-1', 'NV_NVTX_VERSION': '12.3.101-1', 'TF_CPP_MIN_LOG_LEVEL': '2', 'NV_CUDA_CUDART_DEV_VERSION': '12.3.101-1', 'NV_LIBCUSPARSE_VERSION': '12.2.0.103-1', 'SLURM_CLUSTER_NAME': 'landoniacluster', 'SLURM_JOB_END_TIME': '1779310636', 'NV_LIBNPP_VERSION': '12.2.3.2-1', 'SLURM_CPUS_ON_NODE': '8', 'LC_MONETARY': 'en_GB.UTF-8', 'SINGULARITY_ENVIRONMENT': '/.singularity.d/env/91-environment.sh', 'NCCL_VERSION': '2.20.3-1', 'SLURM_JOB_CPUS_PER_NODE': '8', 'EDITOR': '/usr/bin/emacs', 'KRB5CCNAME': 'FILE:/tmp/krb5cc_3294501_dlqHRo', 'PRTE_MCA_plm_slurm_args': '--external-launcher', 'PWD': '/home/s2889856/diss-code/models', 'SLURM_GTIDS': '0', 'LOGNAME': 's2889856', 'XDG_SESSION_TYPE': 'tty', 'NV_CUDNN_PACKAGE': 'libcudnn9-cuda-12=9.0.0.312-1', 'SLURM_JOB_PARTITION': 'Teaching', 'MODULESHOME': '/usr/share/modules', 'CRICHTON_SYS': '/etc/crichton.d', 'NVIDIA_DRIVER_CAPABILITIES': 'compute,utility', 'NV_NVPROF_DEV_PACKAGE': 'cuda-nvprof-12-3=12.3.101-1', 'SLURM_TRES_PER_TASK': 'cpu=8', 'NV_LIBNPP_PACKAGE': 'libnpp-12-3=12.2.3.2-1', 'SLURM_OOM_KILL_STEP': '0', 'NV_LIBNCCL_DEV_PACKAGE_NAME': 'libnccl-dev', 'SLURM_JOB_NUM_NODES': '1', '_': '/usr/bin/python3', 'SLURM_JOBID': '3450760', 'NV_LIBCUBLAS_DEV_VERSION': '12.3.4.1-1', 'BASH': '/bin/bash', 'NVIDIA_PRODUCT_NAME': 'CUDA', 'I_MPI_HYDRA_BOOTSTRAP_EXEC_EXTRA_ARGS': '--external-launcher', 'SLURM_JOB_QOS': 'teaching', 'NVIDIA_CPU_ONLY': '1', 'USER_PATH': '/home/s2889856/.local/bin:/usr/games:/usr/local/games:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/usr/local/sbin', 'MAPPATH': '/etc/amd:/etc', 'NV_LIBCUBLAS_DEV_PACKAGE_NAME': 'libcublas-dev-12-3', 'APPTAINER_ENVIRONMENT': '/.singularity.d/env/91-environment.sh', 'APPTAINER_APPNAME': '', 'NV_CUDA_CUDART_VERSION': '12.3.101-1', 'VIRTUALENVWRAPPER_SCRIPT': '/usr/share/virtualenvwrapper/virtualenvwrapper.sh', 'HOME': '/home/s2889856', 'LANG': 'en_GB.UTF-8', 'LC_PAPER': 'en_GB.UTF-8', '_VIRTUALENVWRAPPER_API': ' mkvirtualenv rmvirtualenv lsvirtualenv showvirtualenv workon add2virtualenv cdsitepackages cdvirtualenv lssitepackages toggleglobalsitepackages cpvirtualenv setvirtualenvproject mkproject cdproject mktmpenv wipeenv allvirtualenv', 'APPTAINER_COMMAND': 'run', 'SLURM_PROCID': '0', 'SLURM_ARRAY_TASK_MAX': '23', 'CUDA_VERSION': '12.3.2', 'SINGULARITY_CONTAINER': '/home/s2889856/diss-code/models/deepsomatic_1.10.0-gpu.sif', 'ASPELL_CONF': 'master british', 'NV_LIBCUBLAS_PACKAGE': 'libcublas-12-3=12.3.4.1-1', 'NV_CUDA_NSIGHT_COMPUTE_DEV_PACKAGE': 'cuda-nsight-compute-12-3=12.3.2-1', 'TMPDIR': '/tmp', 'PROMPT_COMMAND': 'PS1="Apptainer> "; unset PROMPT_COMMAND', 'DV_BIN_PATH': '/opt/deepvariant/bin', 'https_proxy': 'http://wwwcache.inf.ed.ac.uk:3128', 'SLURM_CPUS_PER_TASK': '8', 'SLURM_NTASKS': '1', 'SLURM_TOPOLOGY_ADDR': 'saxa', 'SSH_CONNECTION': '129.215.202.173 58444 129.215.18.136 22', 'NV_LIBNPP_DEV_PACKAGE': 'libnpp-dev-12-3=12.2.3.2-1', 'NV_LIBCUBLAS_PACKAGE_NAME': 'libcublas-12-3', 'HYDRA_BOOTSTRAP': 'slurm', 'NV_LIBNPP_DEV_VERSION': '12.2.3.2-1', 'TF_USE_LEGACY_KERAS': '1', 'SLURM_TOPOLOGY_ADDR_PATTERN': 'node', 'SHORT_HOSTNAME': 'hastings', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'XDG_SESSION_CLASS': 'user', 'APPTAINER_CONTAINER': '/home/s2889856/diss-code/models/deepsomatic_1.10.0-gpu.sif', 'SLURM_SCRIPT_CONTEXT': 'prolog_task', 'SLURM_MEM_PER_NODE': '32768', 'LC_IDENTIFICATION': 'en_GB.UTF-8', 'TERM': 'xterm-256color', 'NV_LIBCUSPARSE_DEV_VERSION': '12.2.0.103-1', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 's2889856', 'LIBRARY_PATH': '/usr/local/cuda/lib64/stubs', 'NV_CUDNN_VERSION': '9.0.0.312', 'SLURM_NODELIST': 'saxa', 'ENVIRONMENT': 'BATCH', 'SLURM_ARRAY_TASK_ID': '22', 'CRICHTON_USR': '/home/s2889856/.crichton.d', 'TPU_ML_PLATFORM': 'Tensorflow', 'LOADEDMODULES': '', 'SLURM_JOB_ACCOUNT': 'general-teaching', 'SLURM_PRIO_PROCESS': '0', 'SLURM_NPROCS': '1', 'SHLVL': '5', 'SLURM_NNODES': '1', 'NV_CUDA_LIB_VERSION': '12.3.2-1', 'NVARCH': 'x86_64', 'SLURM_ARRAY_TASK_MIN': '0', 'LC_TELEPHONE': 'en_GB.UTF-8', 'HTTPS_PROXY': 'http://wwwcache.inf.ed.ac.uk:3128', 'HTTP_PROXY': 'http://wwwcache.inf.ed.ac.uk:3128', 'LC_MESSAGES': 'en_GB.UTF-8', 'LC_MEASUREMENT': 'en_GB.UTF-8', 'APPTAINER_NAME': 'deepsomatic_1.10.0-gpu.sif', 'SINGULARITY_BIND': '/usr/lib/locale/', 'NV_CUDNN_PACKAGE_DEV': 'libcudnn9-dev-cuda-12=9.0.0.312-1', 'XDG_SESSION_ID': '4054', 'http_proxy': 'http://wwwcache.inf.ed.ac.uk:3128', 'SLURM_SUBMIT_HOST': 'hastings.inf.ed.ac.uk', 'NV_CUDA_COMPAT_PACKAGE': 'cuda-compat-12-3', 'APPTAINER_BIND': '/usr/lib/locale/', 'ROLES': 'cohort-pgt course-adbs course-agta course-ccn course-cns course-diss course-ds course-ipp20 course-iqc course-pbi course-pdss degree-csmsc dice-account-holder matlabclassroom person student teachingcluster-student vpn-student year-msc', 'NV_LIBNCCL_PACKAGE': 'libnccl2=2.20.3-1+cuda12.3', 'LD_LIBRARY_PATH': '/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/.singularity.d/libs', 'LC_CTYPE': 'en_GB.UTF-8', 'XDG_RUNTIME_DIR': '/run/user/3294501', 'SLURM_JOB_ID': '3450760', 'SLURM_NODEID': '0', 'SSH_CLIENT': '129.215.202.173 58444 22', '__MODULES_LMINIT': 'module use --append /etc/environment-modules/modules:module use --append /usr/share/modules/versions:module use --append /usr/share/modules/$MODULE_VERSION/modulefiles:module use --append /usr/share/modules/modulefiles', 'NV_CUDA_NSIGHT_COMPUTE_VERSION': '12.3.2-1', 'LC_TIME': 'en_GB.UTF-8', 'NV_NVPROF_VERSION': '12.3.101-1', 'LC_ALL': 'en_US.utf8', 'ENV_ROOT': '/usr/share/defenv/bash', 'LC_COLLATE': 'en_GB.UTF-8', 'XDG_DATA_DIRS': '/usr/share/gnome:/usr/local/share/:/usr/share/', 'SLURM_CONF': '/etc/slurm/slurm.conf', 'PATH': '/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/deepvariant/bin:/opt/conda/envs/bio/bin:/opt/deepvariant/bin:/opt/deepvariant/bin/deepsomatic', 'SLURM_ARRAY_TASK_COUNT': '24', 'TF2_BEHAVIOR': '1', 'SLURM_ARRAY_JOB_ID': '3450731', 'SLURM_JOB_NAME': 'deepsomatic_fullgenome_test_predict.sbatch', 'MODULEPATH': '/etc/environment-modules/modules:/usr/share/modules/versions:/usr/share/modules/$MODULE_VERSION/modulefiles:/usr/share/modules/modulefiles', 'NV_LIBNCCL_PACKAGE_NAME': 'libnccl2', 'NV_LIBNCCL_PACKAGE_VERSION': '2.20.3-1', 'SSH_TTY': '/dev/pts/48', 'OMPI_MCA_plm_slurm_args': '--external-launcher', 'SLURM_JOB_GID': '10000', 'LC_NUMERIC': 'en_GB.UTF-8', 'OLDPWD': '/home/s2889856/diss-code/models/workdir', 'SLURM_JOB_NODELIST': 'saxa', 'MODULES_CMD': '/usr/lib/x86_64-linux-gnu/modulecmd.tcl', 'I_MPI_HYDRA_BOOTSTRAP': 'slurm', 'BASH_FUNC_rvirsh%%': '() {  KVMHOST=$1;\n shift;\n if [ "$KVMHOST" ]; then\n if [ "$KVMHOST" = "." ]; then\n URI="qemu:///system";\n else\n URI="qemu+ssh://$KVMHOST/system";\n fi;\n else\n URI="qemu:///system";\n fi;\n virsh --connect $URI $@\n}', 'BASH_FUNC_ml%%': '() {  module ml "$@"\n}', 'BASH_FUNC_module%%': '() {  local _mlredir=1;\n if [ -n "${MODULES_REDIRECT_OUTPUT+x}" ]; then\n if [ "$MODULES_REDIRECT_OUTPUT" = \'0\' ]; then\n _mlredir=0;\n else\n if [ "$MODULES_REDIRECT_OUTPUT" = \'1\' ]; then\n _mlredir=1;\n fi;\n fi;\n fi;\n case " $@ " in \n *\' --no-redirect \'*)\n _mlredir=0\n ;;\n *\' --redirect \'*)\n _mlredir=1\n ;;\n esac;\n if [ $_mlredir -eq 0 ]; then\n _module_raw "$@";\n else\n _module_raw "$@" 2>&1;\n fi\n}', 'BASH_FUNC_resize%%': '() {  eval `command resize`\n}', 'BASH_FUNC_command_not_found_handle%%': '() {  unset command_not_found_handle;\n if [[ "$IFS" != \' \t\n\' ]]; then\n _command_not_found $*;\n fi;\n function dbg () \n { \n [[ -n $CRICHTON_DEBUG ]] && echo $1 1>&2\n };\n SORT="/usr/bin/_SortBashRC";\n PATTERN=\'[0-9][0-9][0-9].*\';\n if [[ -n $CRICHTON_DEBUG ]]; then\n modules=$($SORT $CRICHTON_SYS/$PATTERN $CRICHTON_USR/$PATTERN);\n else\n modules=$($SORT $CRICHTON_SYS/$PATTERN $CRICHTON_USR/$PATTERN 2>&-);\n fi;\n dbg "- Found $(/bin/echo $modules | /usr/bin/wc -w 2>&-) modules.";\n for mod in ${modules} _command_not_found;\n do\n dbg "-- $(/bin/basename $mod 2>&-)";\n CRICHTON_SYS=$CRICHTON_SYS CRICHTON_USR=$CRICHTON_USR "$mod" $*;\n exit=$?;\n dbg "[exit $exit]";\n [[ $exit == 255 ]] && { \n _command_not_found $1;\n break\n };\n [[ $exit == 0 ]] && break;\n done;\n return 127\n}', 'BASH_FUNC_setpath%%': '() {  if [ -f /usr/bin/pathfix ]; then\n pathfix_binary=/usr/bin/pathfix;\n else\n pathfix_binary=/usr/local/bin/pathfix;\n fi;\n new_PATH=`$pathfix_binary $@`;\n [ "$new_PATH" ] && PATH="$new_PATH";\n export PATH\n}', 'BASH_FUNC__command_not_found%%': '() {  echo "bash: $1: command not found" 1>&2\n}', 'BASH_FUNC_colloq%%': '() {  more /usr/local/alert/misc/coll\n}', 'BASH_FUNC_gnu%%': '() {  command gnu -u $LOGNAME $*\n}', 'BASH_FUNC__module_raw%%': '() {  eval "$(/usr/bin/tclsh8.6 \'/usr/lib/x86_64-linux-gnu/modulecmd.tcl\' bash "$@")";\n _mlstatus=$?;\n return $_mlstatus\n}', 'BASH_FUNC_purge%%': '() {  rm -f *~ .*~ \\#*\\# tmp*\n}', 'BASH_FUNC_setup%%': '() {  source /usr/local/share/setup/setup.sh $*\n}'}
+INFO:tensorflow:Using MirroredStrategy with devices ('/job:localhost/replica:0/task:0/device:CPU:0',)
+I0518 22:10:51.579223 127316829226112 mirrored_strategy.py:423] Using MirroredStrategy with devices ('/job:localhost/replica:0/task:0/device:CPU:0',)
+I0518 22:10:51.603017 127316829226112 call_variants.py:783] Number of devices: 1
+I0518 22:10:51.712330 127316829226112 call_variants.py:835] Per-replica batch size is 1024. Global batch size is 1024.
+I0518 22:10:51.712879 127316829226112 call_variants.py:845] Use saved model: True
+I0518 22:10:51.715586 127316829226112 dv_utils.py:333] From workdir/cache_chrX/make_examples_somatic.tfrecord-00000-of-00008.gz.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 22:10:57.281600 127316829226112 dv_utils.py:333] From /opt/models/deepsomatic/ffpe_wgs_tumor_only/model.example_info.json: Shape of input examples: [100, 221, 8], Channels of input examples: [1, 2, 3, 4, 5, 6, 19, 8].
+I0518 22:10:57.282024 127316829226112 call_variants.py:887] example_shape: [100, 221, 8]
+I0518 22:10:57.487782 127316829226112 call_variants.py:953] Total 1 writing processes started.
+I0518 22:11:02.963857 127316829226112 call_variants.py:1031] Predicted 1024 examples in 1 batches [0.535 sec per 100].
+I0518 22:13:17.699623 127316829226112 call_variants.py:1031] Predicted 52224 examples in 51 batches [0.268 sec per 100].
+I0518 22:15:31.111280 127316829226112 call_variants.py:1031] Predicted 103424 examples in 101 batches [0.265 sec per 100].
+I0518 22:17:44.340841 127316829226112 call_variants.py:1031] Predicted 154624 examples in 151 batches [0.263 sec per 100].
+I0518 22:19:57.342363 127316829226112 call_variants.py:1031] Predicted 205824 examples in 201 batches [0.262 sec per 100].
+I0518 22:22:10.584903 127316829226112 call_variants.py:1031] Predicted 257024 examples in 251 batches [0.262 sec per 100].
+I0518 22:24:23.872671 127316829226112 call_variants.py:1031] Predicted 308224 examples in 301 batches [0.262 sec per 100].
+I0518 22:25:15.607333 127316829226112 call_variants.py:597] Wrote 328121 examples over 321 batches. Closing writer.
+I0518 22:25:15.634685 127316829226112 call_variants.py:1107] Complete: call_variants.
+
+real	14m30.290s
+user	109m15.347s
+sys	0m21.185s
+
+***** Running the command:*****
+time /opt/deepvariant/bin/postprocess_variants --ref "../data/bams/GRCh38_no_alt_analysis_set.fasta" --infile "workdir/cache_chrX/call_variants_output.tfrecord.gz" --outfile "output/chrX.vcf.gz" --process_somatic=true --pon_filtering "/opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz"
+
+I0518 22:25:23.632523 128738667750528 postprocess_variants.py:1659] Using sample name from call_variants output. Sample name: default
+I0518 22:25:23.706353 128738667750528 postprocess_variants.py:1921] Running postprocess_variants with parallelism using 96 CPUs over 96 partitions.
+I0518 22:25:25.194688 128738667750528 postprocess_variants.py:1525] Processing region chr1:0-chr1:32290859
+I0518 22:25:25.195036 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.017181936899820963 minutes
+I0518 22:25:25.198184 128738667750528 postprocess_variants.py:1525] Processing region chr1:161454295-chr1:193745154
+I0518 22:25:25.198501 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.01721733808517456 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:25.889370 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:25.889780 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.028738760948181154 minutes
+I0518 22:25:25.889851 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:25.889883 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpj3fhdzh9.gz
+I0518 22:25:25.891106 128738667750528 genomics_writer.py:184] Writing /tmp/tmpj3fhdzh9.gz with NativeVcfWriter
+I0518 22:25:25.891244 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:25.910373 128738667750528 postprocess_variants.py:1845] VCF creation took 0.000341800848642985 minutes
+I0518 22:25:25.961709 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:25.962229 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.029968551794687905 minutes
+I0518 22:25:25.965951 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:25.966021 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpqgghvf4r.gz
+I0518 22:25:25.967294 128738667750528 genomics_writer.py:184] Writing /tmp/tmpqgghvf4r.gz with NativeVcfWriter
+I0518 22:25:25.967452 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:25.979004 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002176642417907715 minutes
+I0518 22:25:29.997921 128738667750528 postprocess_variants.py:1525] Processing region chr3:32290859-chr3:64581718
+I0518 22:25:30.001964 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.09652407964070638 minutes
+I0518 22:25:30.166702 128738667750528 postprocess_variants.py:1525] Processing region chr3:129163436-chr3:161454295
+I0518 22:25:30.167074 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.09896032015482585 minutes
+I0518 22:25:30.286876 128738667750528 postprocess_variants.py:1525] Processing region chr6:0-chr6:32290859
+I0518 22:25:30.287222 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.09921369155248007 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:30.374836 128738667750528 postprocess_variants.py:1525] Processing region chr5:0-chr5:32290859
+I0518 22:25:30.385965 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.10155723094940186 minutes
+I0518 22:25:30.484320 128738667750528 postprocess_variants.py:1525] Processing region chr10:0-chr10:32290859
+I0518 22:25:30.484662 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.099355415503184 minutes
+I0518 22:25:30.583579 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:30.584052 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10622575680414835 minutes
+I0518 22:25:30.587967 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:30.588102 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmplnlrop4y.gz
+I0518 22:25:30.574770 128738667750528 postprocess_variants.py:1525] Processing region chr14:96872577-chr15:32290859
+I0518 22:25:30.593131 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.09640953540802003 minutes
+I0518 22:25:30.601338 128738667750528 genomics_writer.py:184] Writing /tmp/tmplnlrop4y.gz with NativeVcfWriter
+I0518 22:25:30.601501 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:30.609012 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00035094022750854493 minutes
+I0518 22:25:30.651449 128738667750528 postprocess_variants.py:1525] Processing region chr15:96872577-chr16:32290859
+I0518 22:25:30.654932 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.09653999805450439 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:30.716204 128738667750528 postprocess_variants.py:1525] Processing region chr14:0-chr14:32290859
+I0518 22:25:30.719962 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.09937574863433837 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:30.859886 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:30.860329 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10946354468663534 minutes
+I0518 22:25:30.860401 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:30.860437 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpusntdy35.gz
+I0518 22:25:30.861639 128738667750528 genomics_writer.py:184] Writing /tmp/tmpusntdy35.gz with NativeVcfWriter
+I0518 22:25:30.861779 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:30.885016 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0004101435343424479 minutes
+I0518 22:25:30.910367 128738667750528 postprocess_variants.py:1525] Processing region chr6:64581718-chr6:96872577
+I0518 22:25:30.910832 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1092429796854655 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:30.937671 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:30.938084 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10691247781117758 minutes
+I0518 22:25:30.938183 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:30.938220 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpruvc76nh.gz
+I0518 22:25:30.957430 128738667750528 genomics_writer.py:184] Writing /tmp/tmpruvc76nh.gz with NativeVcfWriter
+I0518 22:25:30.957655 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:30.958376 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00033662716547648114 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:31.060022 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.060445 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10329862038294474 minutes
+I0518 22:25:31.060529 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.060564 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpcnqz03nd.gz
+I0518 22:25:31.061752 128738667750528 genomics_writer.py:184] Writing /tmp/tmpcnqz03nd.gz with NativeVcfWriter
+I0518 22:25:31.068399 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.070818 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.071283 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10437889496485392 minutes
+I0518 22:25:31.071398 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.075279 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10529781977335612 minutes
+I0518 22:25:31.075425 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.075486 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpt1q096ev.gz
+I0518 22:25:31.076929 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.078947 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpla0m337o.gz
+I0518 22:25:31.080152 128738667750528 genomics_writer.py:184] Writing /tmp/tmpla0m337o.gz with NativeVcfWriter
+I0518 22:25:31.080321 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.080394 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0003311594327290853 minutes
+I0518 22:25:31.084675 128738667750528 genomics_writer.py:184] Writing /tmp/tmpt1q096ev.gz with NativeVcfWriter
+I0518 22:25:31.084832 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.089011 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00022641817728678385 minutes
+I0518 22:25:31.089221 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002971132596333822 minutes
+I0518 22:25:31.093165 128738667750528 postprocess_variants.py:1525] Processing region chr13:64581718-chr13:96872577
+I0518 22:25:31.093511 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.10618446270624797 minutes
+I0518 22:25:31.099082 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.099506 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.11450098355611166 minutes
+I0518 22:25:31.101494 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.101608 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpr9de1bfe.gz
+I0518 22:25:31.102711 128738667750528 genomics_writer.py:184] Writing /tmp/tmpr9de1bfe.gz with NativeVcfWriter
+I0518 22:25:31.108151 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.109235 128738667750528 postprocess_variants.py:1525] Processing region chr16:64581718-chr16:90338345
+I0518 22:25:31.116734 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002541661262512207 minutes
+I0518 22:25:31.109561 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.10321921904881795 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:31.218306 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.218840 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.11474066178003947 minutes
+I0518 22:25:31.218971 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.219034 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpfgknv2nd.gz
+I0518 22:25:31.220251 128738667750528 genomics_writer.py:184] Writing /tmp/tmpfgknv2nd.gz with NativeVcfWriter
+I0518 22:25:31.224019 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:31.229000 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00016718308130900066 minutes
+I0518 22:25:31.262223 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.262690 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.11510734955469767 minutes
+I0518 22:25:31.265958 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.266074 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpop31nmh0.gz
+I0518 22:25:31.267261 128738667750528 genomics_writer.py:184] Writing /tmp/tmpop31nmh0.gz with NativeVcfWriter
+I0518 22:25:31.267449 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.268093 128738667750528 postprocess_variants.py:1845] VCF creation took 3.596146901448568e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:31.326448 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.326842 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.10684063831965128 minutes
+I0518 22:25:31.329970 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.330060 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpes6birri.gz
+I0518 22:25:31.331245 128738667750528 genomics_writer.py:184] Writing /tmp/tmpes6birri.gz with NativeVcfWriter
+I0518 22:25:31.331392 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.331918 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:31.332012 128738667750528 postprocess_variants.py:1845] VCF creation took 3.4471352895100914e-05 minutes
+I0518 22:25:31.332377 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.11016549269358317 minutes
+I0518 22:25:31.332502 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:31.332559 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp3c0efex3.gz
+I0518 22:25:31.333709 128738667750528 genomics_writer.py:184] Writing /tmp/tmp3c0efex3.gz with NativeVcfWriter
+I0518 22:25:31.333915 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:31.338280 128738667750528 postprocess_variants.py:1845] VCF creation took 9.626547495524088e-05 minutes
+I0518 22:25:32.241947 128738667750528 postprocess_variants.py:1525] Processing region chr16:32290859-chr16:64581718
+I0518 22:25:32.242308 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.12263145844141642 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:32.549860 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:32.550414 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.12776660919189453 minutes
+I0518 22:25:32.550519 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:32.550581 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpidsfkcvj.gz
+I0518 22:25:32.551825 128738667750528 genomics_writer.py:184] Writing /tmp/tmpidsfkcvj.gz with NativeVcfWriter
+I0518 22:25:32.556034 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:32.568007 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00029148658116658527 minutes
+I0518 22:25:32.815504 128738667750528 postprocess_variants.py:1525] Processing region chr3:193745154-chr4:32290859
+I0518 22:25:32.816641 128738667750528 postprocess_variants.py:1525] Processing region chr7:96872577-chr7:129163436
+I0518 22:25:32.815900 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.143007230758667 minutes
+I0518 22:25:32.816955 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.13984467585881552 minutes
+I0518 22:25:32.922564 128738667750528 postprocess_variants.py:1525] Processing region chr2:32290859-chr2:64581718
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:32.930938 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.14592403968175252 minutes
+I0518 22:25:32.953864 128738667750528 postprocess_variants.py:1525] Processing region chr6:129163436-chr6:161454295
+I0518 22:25:32.954178 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.14291555484135945 minutes
+I0518 22:25:33.056987 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:33.069412 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.1440521438916524 minutes
+I0518 22:25:33.069533 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:33.069572 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmps9iqhxzl.gz
+I0518 22:25:33.070857 128738667750528 genomics_writer.py:184] Writing /tmp/tmps9iqhxzl.gz with NativeVcfWriter
+I0518 22:25:33.071008 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:33.073602 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:33.077262 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.1473631779352824 minutes
+I0518 22:25:33.077423 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:33.077496 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp_m0jlg05.gz
+I0518 22:25:33.077926 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00013993581136067707 minutes
+I0518 22:25:33.085804 128738667750528 genomics_writer.py:184] Writing /tmp/tmp_m0jlg05.gz with NativeVcfWriter
+I0518 22:25:33.086026 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:33.092028 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00024336576461791992 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:33.206153 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:33.206666 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.15051985184351604 minutes
+I0518 22:25:33.209971 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:33.210093 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmppks_of_y.gz
+I0518 22:25:33.211341 128738667750528 genomics_writer.py:184] Writing /tmp/tmppks_of_y.gz with NativeVcfWriter
+I0518 22:25:33.211540 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:33.212257 128738667750528 postprocess_variants.py:1845] VCF creation took 3.849665323893229e-05 minutes
+I0518 22:25:33.228121 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:33.228631 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.14748979409535726 minutes
+I0518 22:25:33.228748 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:33.228804 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpwsdb2iuz.gz
+I0518 22:25:33.229993 128738667750528 genomics_writer.py:184] Writing /tmp/tmpwsdb2iuz.gz with NativeVcfWriter
+I0518 22:25:33.230187 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:33.250327 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0003595232963562012 minutes
+I0518 22:25:33.821293 128738667750528 postprocess_variants.py:1525] Processing region chrX:129163436-chrX:156040895
+I0518 22:25:33.824943 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.14165790875752768 minutes
+I0518 22:25:33.830140 128738667750528 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I0518 22:25:33.830271 128738667750528 postprocess_variants.py:1544] Processed 53083 variants.
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:34.178802 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:34.179279 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.14756367603937784 minutes
+I0518 22:25:34.179364 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:34.179402 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp920go32v.gz
+I0518 22:25:34.180538 128738667750528 genomics_writer.py:184] Writing /tmp/tmp920go32v.gz with NativeVcfWriter
+I0518 22:25:34.232446 128738667750528 postprocess_variants.py:1374] 1 variants written.
+I0518 22:25:34.407714 128738667750528 postprocess_variants.py:1525] Processing region chr2:129163436-chr2:161454295
+I0518 22:25:34.408061 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1702272415161133 minutes
+I0518 22:25:34.563802 128738667750528 postprocess_variants.py:1525] Processing region chr12:0-chr12:32290859
+I0518 22:25:34.567946 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1657942255338033 minutes
+I0518 22:25:34.643947 128738667750528 postprocess_variants.py:1525] Processing region chr9:64581718-chr9:96872577
+I0518 22:25:34.653475 128738667750528 postprocess_variants.py:1525] Processing region chr7:64581718-chr7:96872577
+I0518 22:25:34.653794 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.17077512741088868 minutes
+I0518 22:25:34.647961 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1690565268198649 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:34.782152 128738667750528 postprocess_variants.py:1525] Processing region chr7:32290859-chr7:64581718
+I0518 22:25:34.782479 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1730534275372823 minutes
+I0518 22:25:34.817632 128738667750528 postprocess_variants.py:1525] Processing region chr10:32290859-chr10:64581718
+I0518 22:25:34.821968 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.17151228189468384 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:34.963451 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:34.970264 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.1795971393585205 minutes
+I0518 22:25:34.973973 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:34.974055 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpn333535n.gz
+I0518 22:25:34.975236 128738667750528 genomics_writer.py:184] Writing /tmp/tmpn333535n.gz with NativeVcfWriter
+I0518 22:25:34.975365 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:34.994012 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00033424695332845054 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:35.108224 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.108666 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.17480634450912474 minutes
+I0518 22:25:35.108735 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.108773 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp_of0lhkz.gz
+I0518 22:25:35.109958 128738667750528 genomics_writer.py:184] Writing /tmp/tmp_of0lhkz.gz with NativeVcfWriter
+I0518 22:25:35.110082 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.124011 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00025446812311808267 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:35.169997 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.170509 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.17938699722290039 minutes
+I0518 22:25:35.170599 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.170639 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpnz8esarc.gz
+I0518 22:25:35.176379 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.176776 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.17787028551101686 minutes
+I0518 22:25:35.176849 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.176887 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpvaqmpv0u.gz
+I0518 22:25:35.185810 128738667750528 genomics_writer.py:184] Writing /tmp/tmpnz8esarc.gz with NativeVcfWriter
+I0518 22:25:35.185979 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.186322 128738667750528 genomics_writer.py:184] Writing /tmp/tmpvaqmpv0u.gz with NativeVcfWriter
+I0518 22:25:35.186471 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.190303 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00032836198806762695 minutes
+I0518 22:25:35.190513 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00022774140040079753 minutes
+I0518 22:25:35.271812 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.277012 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.18129554589589436 minutes
+I0518 22:25:35.277174 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.277236 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp6htauow0.gz
+I0518 22:25:35.286457 128738667750528 genomics_writer.py:184] Writing /tmp/tmp6htauow0.gz with NativeVcfWriter
+I0518 22:25:35.286623 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.297999 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0003470778465270996 minutes
+I0518 22:25:35.306799 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.307190 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.1795996069908142 minutes
+I0518 22:25:35.307257 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.307292 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpxgffth4j.gz
+I0518 22:25:35.308427 128738667750528 genomics_writer.py:184] Writing /tmp/tmpxgffth4j.gz with NativeVcfWriter
+I0518 22:25:35.308557 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.315297 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00013393163681030273 minutes
+I0518 22:25:35.336613 128738667750528 postprocess_variants.py:1525] Processing region chr2:64581718-chr2:96872577
+I0518 22:25:35.336996 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1859574278195699 minutes
+I0518 22:25:35.352224 128738667750528 postprocess_variants.py:1525] Processing region chr4:32290859-chr4:64581718
+I0518 22:25:35.352538 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.18500015338261921 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:35.513011 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.517235 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.18896136283874512 minutes
+I0518 22:25:35.520959 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.521092 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmppbqcum13.gz
+I0518 22:25:35.522288 128738667750528 genomics_writer.py:184] Writing /tmp/tmppbqcum13.gz with NativeVcfWriter
+I0518 22:25:35.522475 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.529320 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0001396457354227702 minutes
+I0518 22:25:35.577674 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.578079 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.18875914414723713 minutes
+I0518 22:25:35.578174 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.578220 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpxufx851q.gz
+I0518 22:25:35.579447 128738667750528 genomics_writer.py:184] Writing /tmp/tmpxufx851q.gz with NativeVcfWriter
+I0518 22:25:35.579619 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.587427 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00015409390131632488 minutes
+I0518 22:25:35.591470 128738667750528 postprocess_variants.py:1525] Processing region chr17:0-chr17:32290859
+I0518 22:25:35.591810 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.17778946161270143 minutes
+I0518 22:25:35.656542 128738667750528 postprocess_variants.py:1525] Processing region chr1:129163436-chr1:161454295
+I0518 22:25:35.656877 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19153104623158773 minutes
+I0518 22:25:35.665058 128738667750528 postprocess_variants.py:1525] Processing region chr22:0-chr22:32290859
+I0518 22:25:35.665448 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.17491730054219565 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:35.816064 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.816672 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.19419422547022502 minutes
+I0518 22:25:35.816819 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.816900 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp0c8ntzbp.gz
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:35.822233 128738667750528 genomics_writer.py:184] Writing /tmp/tmp0c8ntzbp.gz with NativeVcfWriter
+I0518 22:25:35.822514 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.823612 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00011330445607503256 minutes
+I0518 22:25:35.827176 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.831259 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.18178020318349203 minutes
+I0518 22:25:35.831443 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.831511 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp7v7n1lrh.gz
+I0518 22:25:35.832708 128738667750528 genomics_writer.py:184] Writing /tmp/tmp7v7n1lrh.gz with NativeVcfWriter
+I0518 22:25:35.832940 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.833607 128738667750528 postprocess_variants.py:1845] VCF creation took 3.62237294514974e-05 minutes
+I0518 22:25:35.849703 128738667750528 postprocess_variants.py:1525] Processing region chr1:193745154-chr1:226036013
+I0518 22:25:35.850042 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19473696152369183 minutes
+I0518 22:25:35.865555 128738667750528 postprocess_variants.py:1525] Processing region chr1:32290859-chr1:64581718
+I0518 22:25:35.870509 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:35.870999 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.17834311723709106 minutes
+I0518 22:25:35.871134 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:35.871209 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpk0858vno.gz
+I0518 22:25:35.872414 128738667750528 genomics_writer.py:184] Writing /tmp/tmpk0858vno.gz with NativeVcfWriter
+I0518 22:25:35.872638 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:35.885011 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002312620480855306 minutes
+I0518 22:25:35.865877 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19502217769622804 minutes
+I0518 22:25:35.939452 128738667750528 postprocess_variants.py:1525] Processing region chr1:64581718-chr1:96872577
+I0518 22:25:35.939784 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19625236988067626 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.055545 128738667750528 postprocess_variants.py:1525] Processing region chr2:0-chr2:32290859
+I0518 22:25:36.055861 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19812616109848022 minutes
+I0518 22:25:36.096964 128738667750528 postprocess_variants.py:1525] Processing region chr2:96872577-chr2:129163436
+I0518 22:25:36.097436 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1985654910405477 minutes
+I0518 22:25:36.102274 128738667750528 postprocess_variants.py:1525] Processing region chr3:0-chr3:32290859
+I0518 22:25:36.102562 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19826807975769042 minutes
+I0518 22:25:36.116269 128738667750528 postprocess_variants.py:1525] Processing region chr3:161454295-chr3:193745154
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.122968 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19819114605585733 minutes
+I0518 22:25:36.220725 128738667750528 postprocess_variants.py:1525] Processing region chr5:64581718-chr5:96872577
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.238802 128738667750528 postprocess_variants.py:1525] Processing region chr5:32290859-chr5:64581718
+I0518 22:25:36.239107 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1990093986193339 minutes
+I0518 22:25:36.240323 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1989591121673584 minutes
+I0518 22:25:36.244727 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.254050 128738667750528 postprocess_variants.py:1525] Processing region chr4:96872577-chr4:129163436
+I0518 22:25:36.256226 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20150646368662517 minutes
+I0518 22:25:36.256417 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.256485 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpso18q18l.gz
+I0518 22:25:36.257664 128738667750528 genomics_writer.py:184] Writing /tmp/tmpso18q18l.gz with NativeVcfWriter
+I0518 22:25:36.257878 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.270006 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00022652149200439454 minutes
+I0518 22:25:36.254351 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1998475432395935 minutes
+I0518 22:25:36.316334 128738667750528 postprocess_variants.py:1525] Processing region chr6:96872577-chr6:129163436
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.316642 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19915623267491658 minutes
+I0518 22:25:36.327623 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.334262 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20282847086588543 minutes
+I0518 22:25:36.341964 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.342048 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmptni7kgr6.gz
+I0518 22:25:36.343209 128738667750528 genomics_writer.py:184] Writing /tmp/tmptni7kgr6.gz with NativeVcfWriter
+I0518 22:25:36.343342 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.362007 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00033423503239949547 minutes
+I0518 22:25:36.394476 128738667750528 postprocess_variants.py:1525] Processing region chr6:161454295-chr7:32290859
+I0518 22:25:36.396990 128738667750528 postprocess_variants.py:1525] Processing region chr5:161454295-chr5:181538259
+I0518 22:25:36.397353 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2001669724782308 minutes
+I0518 22:25:36.397295 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.20109618107477825 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.442270 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.446213 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20469283660252888 minutes
+I0518 22:25:36.446363 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.446425 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmphcv5028g.gz
+I0518 22:25:36.447646 128738667750528 genomics_writer.py:184] Writing /tmp/tmphcv5028g.gz with NativeVcfWriter
+I0518 22:25:36.459046 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.463973 128738667750528 postprocess_variants.py:1525] Processing region chr9:32290859-chr9:64581718
+I0518 22:25:36.464354 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19940046072006226 minutes
+I0518 22:25:36.471016 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0004109422365824381 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.515989 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.516461 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20580281019210817 minutes
+I0518 22:25:36.516575 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.516631 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp3zm_n28r.gz
+I0518 22:25:36.517833 128738667750528 genomics_writer.py:184] Writing /tmp/tmp3zm_n28r.gz with NativeVcfWriter
+I0518 22:25:36.522021 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.526979 128738667750528 postprocess_variants.py:1525] Processing region chr13:32290859-chr13:64581718
+I0518 22:25:36.527321 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.1973314921061198 minutes
+I0518 22:25:36.528331 128738667750528 postprocess_variants.py:1525] Processing region chr12:129163436-chr13:32290859
+I0518 22:25:36.528815 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00020397106806437174 minutes
+I0518 22:25:36.528641 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.197524098555247 minutes
+I0518 22:25:36.560662 128738667750528 postprocess_variants.py:1525] Processing region chr12:96872577-chr12:129163436
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.565962 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19834394454956056 minutes
+I0518 22:25:36.603858 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.608272 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20669649442036947 minutes
+I0518 22:25:36.608387 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.608430 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmptd_41wlp.gz
+I0518 22:25:36.624689 128738667750528 genomics_writer.py:184] Writing /tmp/tmptd_41wlp.gz with NativeVcfWriter
+I0518 22:25:36.624873 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.625363 128738667750528 postprocess_variants.py:1525] Processing region chr6:32290859-chr6:64581718
+I0518 22:25:36.625671 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.20470746755599975 minutes
+I0518 22:25:36.633011 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0004103422164916992 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.648845 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.653220 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20782847007115682 minutes
+I0518 22:25:36.656962 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.657079 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpunwm3os0.gz
+I0518 22:25:36.665274 128738667750528 genomics_writer.py:184] Writing /tmp/tmpunwm3os0.gz with NativeVcfWriter
+I0518 22:25:36.665473 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.672993 128738667750528 postprocess_variants.py:1845] VCF creation took 0.000267485777537028 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.700401 128738667750528 postprocess_variants.py:1525] Processing region chrY:0-chrY:32290859
+I0518 22:25:36.700752 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.18920520146687825 minutes
+I0518 22:25:36.702018 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.702459 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20673200686772664 minutes
+I0518 22:25:36.702529 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.702566 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpjw21elpl.gz
+I0518 22:25:36.703713 128738667750528 genomics_writer.py:184] Writing /tmp/tmpjw21elpl.gz with NativeVcfWriter
+I0518 22:25:36.707727 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.714256 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20804605881373087 minutes
+I0518 22:25:36.714407 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.714466 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp_mun5uq0.gz
+I0518 22:25:36.715651 128738667750528 genomics_writer.py:184] Writing /tmp/tmp_mun5uq0.gz with NativeVcfWriter
+I0518 22:25:36.703873 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.724022 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.727016 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0004080017407735189 minutes
+I0518 22:25:36.727121 128738667750528 postprocess_variants.py:1525] Processing region chr11:96872577-chr11:135086622
+I0518 22:25:36.731002 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00027653773625691734 minutes
+I0518 22:25:36.734971 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.20241093635559082 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.764657 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.777459 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20791141589482626 minutes
+I0518 22:25:36.777642 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.777709 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp3tlog0j6.gz
+I0518 22:25:36.779024 128738667750528 genomics_writer.py:184] Writing /tmp/tmp3tlog0j6.gz with NativeVcfWriter
+I0518 22:25:36.784023 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.784592 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.785259 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20869473616282144 minutes
+I0518 22:25:36.785474 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.785563 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpms6tuvmx.gz
+I0518 22:25:36.786711 128738667750528 genomics_writer.py:184] Writing /tmp/tmpms6tuvmx.gz with NativeVcfWriter
+I0518 22:25:36.790020 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.792000 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002393643061319987 minutes
+I0518 22:25:36.792431 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00011598666508992513 minutes
+I0518 22:25:36.795257 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.795737 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2071411927541097 minutes
+I0518 22:25:36.795839 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.795902 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp49ei_gm2.gz
+I0518 22:25:36.805030 128738667750528 genomics_writer.py:184] Writing /tmp/tmp49ei_gm2.gz with NativeVcfWriter
+I0518 22:25:36.805234 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.813008 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002860387166341146 minutes
+I0518 22:25:36.818115 128738667750528 postprocess_variants.py:1525] Processing region chr13:96872577-chr13:114364328
+I0518 22:25:36.818491 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.20130103826522827 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.870726 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.879099 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.879511 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20320141712824505 minutes
+I0518 22:25:36.879585 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.879620 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpe_gdu2yz.gz
+I0518 22:25:36.880743 128738667750528 genomics_writer.py:184] Writing /tmp/tmpe_gdu2yz.gz with NativeVcfWriter
+I0518 22:25:36.882306 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.882670 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20637253522872925 minutes
+I0518 22:25:36.882733 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.882766 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpllw7hsgn.gz
+I0518 22:25:36.883238 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20919503768285116 minutes
+I0518 22:25:36.883362 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.883404 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpv1z5ip_h.gz
+I0518 22:25:36.883876 128738667750528 genomics_writer.py:184] Writing /tmp/tmpllw7hsgn.gz with NativeVcfWriter
+I0518 22:25:36.884042 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.880883 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.884518 128738667750528 genomics_writer.py:184] Writing /tmp/tmpv1z5ip_h.gz with NativeVcfWriter
+I0518 22:25:36.884742 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.884772 128738667750528 postprocess_variants.py:1845] VCF creation took 3.3966700236002605e-05 minutes
+I0518 22:25:36.885761 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.886835 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.887275 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20906759897867838 minutes
+I0518 22:25:36.887347 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.887383 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmprbkl8kbg.gz
+I0518 22:25:36.889998 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2083776116371155 minutes
+I0518 22:25:36.890162 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.890221 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpnttm4k4z.gz
+I0518 22:25:36.891497 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00019846359888712564 minutes
+I0518 22:25:36.891731 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00013950665791829427 minutes
+I0518 22:25:36.867630 128738667750528 postprocess_variants.py:1525] Processing region chr1:96872577-chr1:129163436
+I0518 22:25:36.894016 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21215099891026815 minutes
+I0518 22:25:36.895366 128738667750528 genomics_writer.py:184] Writing /tmp/tmpnttm4k4z.gz with NativeVcfWriter
+I0518 22:25:36.895526 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.896149 128738667750528 postprocess_variants.py:1845] VCF creation took 9.991327921549479e-05 minutes
+I0518 22:25:36.906887 128738667750528 genomics_writer.py:184] Writing /tmp/tmprbkl8kbg.gz with NativeVcfWriter
+I0518 22:25:36.907067 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.911273 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0003986756006876628 minutes
+I0518 22:25:36.931961 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.932384 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20445107618967692 minutes
+I0518 22:25:36.932459 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.932495 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpyf59223x.gz
+I0518 22:25:36.933631 128738667750528 genomics_writer.py:184] Writing /tmp/tmpyf59223x.gz with NativeVcfWriter
+I0518 22:25:36.933774 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.933793 128738667750528 postprocess_variants.py:1525] Processing region chr1:226036013-chr1:248956422
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:36.950019 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00029250780741373695 minutes
+I0518 22:25:36.957308 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:36.957729 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2046756943066915 minutes
+I0518 22:25:36.957803 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:36.957842 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpeas93i1q.gz
+I0518 22:25:36.934106 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21276728709538778 minutes
+I0518 22:25:36.966997 128738667750528 genomics_writer.py:184] Writing /tmp/tmpeas93i1q.gz with NativeVcfWriter
+I0518 22:25:36.967228 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:36.967868 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00016774733861287436 minutes
+I0518 22:25:36.986993 128738667750528 postprocess_variants.py:1525] Processing region chr2:193745154-chr2:242193529
+I0518 22:25:36.987334 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2130645751953125 minutes
+I0518 22:25:37.001628 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.002038 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20436031023661297 minutes
+I0518 22:25:37.002105 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.002138 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpvsp8wruq.gz
+I0518 22:25:37.007279 128738667750528 genomics_writer.py:184] Writing /tmp/tmpvsp8wruq.gz with NativeVcfWriter
+I0518 22:25:37.007517 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.008183 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00010121663411458334 minutes
+I0518 22:25:37.046103 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.049783 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.050245 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.1950300931930542 minutes
+I0518 22:25:37.050328 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.050289 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20766639709472656 minutes
+I0518 22:25:37.050369 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpkc6br19e.gz
+I0518 22:25:37.050453 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.050508 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpdqi09i3b.gz
+I0518 22:25:37.051648 128738667750528 genomics_writer.py:184] Writing /tmp/tmpdqi09i3b.gz with NativeVcfWriter
+I0518 22:25:37.051842 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.058555 128738667750528 genomics_writer.py:184] Writing /tmp/tmpkc6br19e.gz with NativeVcfWriter
+I0518 22:25:37.058718 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.050637 128738667750528 postprocess_variants.py:1525] Processing region chr2:161454295-chr2:193745154
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.072030 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21459242502848308 minutes
+I0518 22:25:37.084129 128738667750528 postprocess_variants.py:1525] Processing region chr5:96872577-chr5:129163436
+I0518 22:25:37.084453 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21288156112035114 minutes
+I0518 22:25:37.086005 128738667750528 postprocess_variants.py:1845] VCF creation took 0.000592501958211263 minutes
+I0518 22:25:37.088021 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0006280938784281412 minutes
+I0518 22:25:37.124828 128738667750528 postprocess_variants.py:1525] Processing region chr22:32290859-chr22:50818468
+I0518 22:25:37.125190 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.19876288970311481 minutes
+I0518 22:25:37.128073 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.128545 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2160079598426819 minutes
+I0518 22:25:37.128636 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.128694 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpofvnawz1.gz
+I0518 22:25:37.129985 128738667750528 genomics_writer.py:184] Writing /tmp/tmpofvnawz1.gz with NativeVcfWriter
+I0518 22:25:37.130228 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.132904 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.133495 128738667750528 postprocess_variants.py:1845] VCF creation took 8.099079132080078e-05 minutes
+I0518 22:25:37.133393 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21614087422688802 minutes
+I0518 22:25:37.137107 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.137182 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpcw1bq6j3.gz
+I0518 22:25:37.138385 128738667750528 genomics_writer.py:184] Writing /tmp/tmpcw1bq6j3.gz with NativeVcfWriter
+I0518 22:25:37.140563 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.141228 128738667750528 postprocess_variants.py:1845] VCF creation took 6.896654764811198e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.191469 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.191860 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21647340059280396 minutes
+I0518 22:25:37.199004 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.199074 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp2qwydlkl.gz
+I0518 22:25:37.200232 128738667750528 genomics_writer.py:184] Writing /tmp/tmp2qwydlkl.gz with NativeVcfWriter
+I0518 22:25:37.200383 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.207318 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00013869206110636394 minutes
+I0518 22:25:37.208795 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.209259 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2149615486462911 minutes
+I0518 22:25:37.209356 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.209398 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpsirb6_08.gz
+I0518 22:25:37.210543 128738667750528 genomics_writer.py:184] Writing /tmp/tmpsirb6_08.gz with NativeVcfWriter
+I0518 22:25:37.210704 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.214336 128738667750528 postprocess_variants.py:1845] VCF creation took 8.294979731241862e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.265044 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.265505 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21781728267669678 minutes
+I0518 22:25:37.265610 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.265669 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp_1y8cm95.gz
+I0518 22:25:37.266828 128738667750528 genomics_writer.py:184] Writing /tmp/tmp_1y8cm95.gz with NativeVcfWriter
+I0518 22:25:37.267034 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.267243 128738667750528 postprocess_variants.py:1525] Processing region chr4:129163436-chr4:161454295
+I0518 22:25:37.267954 128738667750528 postprocess_variants.py:1845] VCF creation took 3.917217254638672e-05 minutes
+I0518 22:25:37.267572 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21656699180603028 minutes
+I0518 22:25:37.299350 128738667750528 postprocess_variants.py:1525] Processing region chr9:96872577-chr9:138394717
+I0518 22:25:37.299707 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21307244300842285 minutes
+I0518 22:25:37.301162 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.301571 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.20170263051986695 minutes
+I0518 22:25:37.301660 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.301712 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp7m3aeun8.gz
+I0518 22:25:37.302978 128738667750528 genomics_writer.py:184] Writing /tmp/tmp7m3aeun8.gz with NativeVcfWriter
+I0518 22:25:37.303188 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.307315 128738667750528 postprocess_variants.py:1845] VCF creation took 9.415149688720703e-05 minutes
+I0518 22:25:37.319439 128738667750528 postprocess_variants.py:1525] Processing region chr3:96872577-chr3:129163436
+I0518 22:25:37.322968 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21842506726582844 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.392536 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.393090 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21865893205006917 minutes
+I0518 22:25:37.393223 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.393283 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp3cd50ogd.gz
+I0518 22:25:37.394477 128738667750528 genomics_writer.py:184] Writing /tmp/tmp3cd50ogd.gz with NativeVcfWriter
+I0518 22:25:37.394685 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.399313 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00010147492090861003 minutes
+I0518 22:25:37.423004 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.423477 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21513524055480956 minutes
+I0518 22:25:37.423609 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.423667 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmphh09scms.gz
+I0518 22:25:37.424903 128738667750528 genomics_writer.py:184] Writing /tmp/tmphh09scms.gz with NativeVcfWriter
+I0518 22:25:37.425094 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.434616 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00018338362375895181 minutes
+I0518 22:25:37.426641 128738667750528 postprocess_variants.py:1525] Processing region chr10:129163436-chr11:32290859
+I0518 22:25:37.448029 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21494468053181967 minutes
+I0518 22:25:37.467010 128738667750528 postprocess_variants.py:1525] Processing region chr3:64581718-chr3:96872577
+I0518 22:25:37.467335 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22089764674504597 minutes
+I0518 22:25:37.469331 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.469782 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22087220350901285 minutes
+I0518 22:25:37.469886 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.469952 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpbrp87d8u.gz
+I0518 22:25:37.470059 128738667750528 postprocess_variants.py:1525] Processing region chr10:96872577-chr10:129163436
+I0518 22:25:37.471134 128738667750528 genomics_writer.py:184] Writing /tmp/tmpbrp87d8u.gz with NativeVcfWriter
+I0518 22:25:37.471345 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.475340 128738667750528 postprocess_variants.py:1845] VCF creation took 9.080171585083008e-05 minutes
+I0518 22:25:37.492978 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21582181453704835 minutes
+I0518 22:25:37.497361 128738667750528 postprocess_variants.py:1525] Processing region chr11:32290859-chr11:64581718
+I0518 22:25:37.497681 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21563929319381714 minutes
+I0518 22:25:37.512634 128738667750528 postprocess_variants.py:1525] Processing region chr8:64581718-chr8:96872577
+I0518 22:25:37.512630 128738667750528 postprocess_variants.py:1525] Processing region chr10:64581718-chr10:96872577
+I0518 22:25:37.512960 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21622740825017292 minutes
+I0518 22:25:37.513036 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21758954524993895 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.525110 128738667750528 postprocess_variants.py:1525] Processing region chr4:64581718-chr4:96872577
+I0518 22:25:37.543962 128738667750528 postprocess_variants.py:1525] Processing region chr11:64581718-chr11:96872577
+I0518 22:25:37.525414 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2211319923400879 minutes
+I0518 22:25:37.544288 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21623361110687256 minutes
+I0518 22:25:37.563377 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.563857 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21687530279159545 minutes
+I0518 22:25:37.563968 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.563774 128738667750528 postprocess_variants.py:1525] Processing region chr4:161454295-chr4:190214555
+I0518 22:25:37.564028 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpv4cpce8v.gz
+I0518 22:25:37.565212 128738667750528 genomics_writer.py:184] Writing /tmp/tmpv4cpce8v.gz with NativeVcfWriter
+I0518 22:25:37.565446 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.566223 128738667750528 postprocess_variants.py:1845] VCF creation took 3.7614504496256514e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.582854 128738667750528 postprocess_variants.py:1525] Processing region chr15:32290859-chr15:64581718
+I0518 22:25:37.583171 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21264527638753256 minutes
+I0518 22:25:37.589998 128738667750528 postprocess_variants.py:1525] Processing region chr5:129163436-chr5:161454295
+I0518 22:25:37.590303 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22114630142847697 minutes
+I0518 22:25:37.564089 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22135964234670003 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.617316 128738667750528 postprocess_variants.py:1525] Processing region chr14:32290859-chr14:64581718
+I0518 22:25:37.622500 128738667750528 postprocess_variants.py:1525] Processing region chr15:64581718-chr15:96872577
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.623959 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21402485768000284 minutes
+I0518 22:25:37.634286 128738667750528 postprocess_variants.py:1525] Processing region chr18:32290859-chr18:80373285
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.634590 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2100512941678365 minutes
+I0518 22:25:37.632981 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21327581405639648 minutes
+I0518 22:25:37.645318 128738667750528 postprocess_variants.py:1525] Processing region chr18:0-chr18:32290859
+I0518 22:25:37.645612 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2108029286066691 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.690116 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.690511 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22461729049682616 minutes
+I0518 22:25:37.690592 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.690628 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpq2r405m8.gz
+I0518 22:25:37.691819 128738667750528 genomics_writer.py:184] Writing /tmp/tmpq2r405m8.gz with NativeVcfWriter
+I0518 22:25:37.696057 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.699386 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.699764 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22070177793502807 minutes
+I0518 22:25:37.699840 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.702004 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00019020636876424153 minutes
+I0518 22:25:37.703883 128738667750528 postprocess_variants.py:1525] Processing region chr17:64581718-chr17:83257441
+I0518 22:25:37.699876 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpd060tru6.gz
+I0518 22:25:37.710038 128738667750528 genomics_writer.py:184] Writing /tmp/tmpd060tru6.gz with NativeVcfWriter
+I0518 22:25:37.710192 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.714097 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002375046412150065 minutes
+I0518 22:25:37.704202 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2122455676396688 minutes
+I0518 22:25:37.734277 128738667750528 postprocess_variants.py:1525] Processing region chr21:0-chr21:46709983
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.737961 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21019174655278525 minutes
+I0518 22:25:37.744573 128738667750528 postprocess_variants.py:1525] Processing region chr17:32290859-chr17:64581718
+I0518 22:25:37.755570 128738667750528 postprocess_variants.py:1525] Processing region chrX:32290859-chrX:64581718
+I0518 22:25:37.755955 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2085754950841268 minutes
+I0518 22:25:37.744883 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2133738358815511 minutes
+I0518 22:25:37.760976 128738667750528 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I0518 22:25:37.761178 128738667750528 postprocess_variants.py:1544] Processed 62081 variants.
+I0518 22:25:37.771091 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.771562 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22020397981007894 minutes
+I0518 22:25:37.771664 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.771718 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpidqae_dg.gz
+I0518 22:25:37.772882 128738667750528 genomics_writer.py:184] Writing /tmp/tmpidqae_dg.gz with NativeVcfWriter
+I0518 22:25:37.779442 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.779591 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.782732 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2206511656443278 minutes
+I0518 22:25:37.782911 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.782981 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpgql0bde8.gz
+I0518 22:25:37.783279 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00019362767537434896 minutes
+I0518 22:25:37.788858 128738667750528 genomics_writer.py:184] Writing /tmp/tmpgql0bde8.gz with NativeVcfWriter
+I0518 22:25:37.789065 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.789438 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.789632 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00011228720347086588 minutes
+I0518 22:25:37.793239 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2255956570307414 minutes
+I0518 22:25:37.793383 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.793443 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpexoaz1u9.gz
+I0518 22:25:37.794573 128738667750528 genomics_writer.py:184] Writing /tmp/tmpexoaz1u9.gz with NativeVcfWriter
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.796224 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.800279 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0001149296760559082 minutes
+I0518 22:25:37.815299 128738667750528 postprocess_variants.py:1525] Processing region chr8:96872577-chr8:129163436
+I0518 22:25:37.816471 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.816876 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22129270633061726 minutes
+I0518 22:25:37.816960 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.816998 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp1bfxld35.gz
+I0518 22:25:37.818109 128738667750528 genomics_writer.py:184] Writing /tmp/tmp1bfxld35.gz with NativeVcfWriter
+I0518 22:25:37.818245 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.825852 128738667750528 postprocess_variants.py:1525] Processing region chr8:0-chr8:32290859
+I0518 22:25:37.830008 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0002174059549967448 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.826155 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22306489547093708 minutes
+I0518 22:25:37.841968 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22294532855351765 minutes
+I0518 22:25:37.849707 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.853299 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22552947203318277 minutes
+I0518 22:25:37.853475 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.853541 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp9ktaltqi.gz
+I0518 22:25:37.850739 128738667750528 postprocess_variants.py:1525] Processing region chrUn_KI270466v1:0-chrEBV:171823
+I0518 22:25:37.854804 128738667750528 genomics_writer.py:184] Writing /tmp/tmp9ktaltqi.gz with NativeVcfWriter
+I0518 22:25:37.854933 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.854184 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.20774598916371664 minutes
+I0518 22:25:37.855417 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2171826680501302 minutes
+I0518 22:25:37.855533 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.855587 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp2npcbtrq.gz
+I0518 22:25:37.856722 128738667750528 genomics_writer.py:184] Writing /tmp/tmp2npcbtrq.gz with NativeVcfWriter
+I0518 22:25:37.856927 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.859026 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.859714 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00010408957799275716 minutes
+I0518 22:25:37.863009 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00012450615564982097 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.868351 128738667750528 postprocess_variants.py:1525] Processing region chr7:129163436-chr7:159345973
+I0518 22:25:37.868646 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22390634616216024 minutes
+I0518 22:25:37.875071 128738667750528 postprocess_variants.py:1525] Processing region chr8:32290859-chr8:64581718
+I0518 22:25:37.875376 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22370157639185587 minutes
+I0518 22:25:37.884786 128738667750528 postprocess_variants.py:1525] Processing region chrY:32290859-chrUn_KI270442v1:392061
+I0518 22:25:37.885147 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.20855979124704996 minutes
+I0518 22:25:37.897801 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.898274 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21859697103500367 minutes
+I0518 22:25:37.898393 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.898450 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpcvd5beoj.gz
+I0518 22:25:37.899611 128738667750528 genomics_writer.py:184] Writing /tmp/tmpcvd5beoj.gz with NativeVcfWriter
+I0518 22:25:37.899817 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.904323 128738667750528 postprocess_variants.py:1845] VCF creation took 9.878079096476237e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.924236 128738667750528 postprocess_variants.py:1525] Processing region chr8:129163436-chr9:32290859
+I0518 22:25:37.924548 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22407114505767822 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.940468 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.944255 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21578022638956706 minutes
+I0518 22:25:37.944413 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.944473 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp4604ff0e.gz
+I0518 22:25:37.945627 128738667750528 genomics_writer.py:184] Writing /tmp/tmp4604ff0e.gz with NativeVcfWriter
+I0518 22:25:37.949031 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.953306 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0001482407251993815 minutes
+I0518 22:25:37.954339 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.954779 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22787117958068848 minutes
+I0518 22:25:37.954855 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.954895 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp0753c7ix.gz
+I0518 22:25:37.956038 128738667750528 genomics_writer.py:184] Writing /tmp/tmp0753c7ix.gz with NativeVcfWriter
+I0518 22:25:37.956196 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.957429 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.958572 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.960283 128738667750528 postprocess_variants.py:1845] VCF creation took 9.04083251953125e-05 minutes
+I0518 22:25:37.961252 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21874713500340778 minutes
+I0518 22:25:37.961412 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.961472 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp7o_wu_ex.gz
+I0518 22:25:37.962615 128738667750528 genomics_writer.py:184] Writing /tmp/tmp7o_wu_ex.gz with NativeVcfWriter
+I0518 22:25:37.962815 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.963405 128738667750528 postprocess_variants.py:1845] VCF creation took 3.3263365427653e-05 minutes
+I0518 22:25:37.968946 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2233109752337138 minutes
+I0518 22:25:37.969070 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.969106 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpd4ah1uri.gz
+I0518 22:25:37.970271 128738667750528 genomics_writer.py:184] Writing /tmp/tmpd4ah1uri.gz with NativeVcfWriter
+I0518 22:25:37.970437 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:37.970874 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:37.971266 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21566261847813925 minutes
+I0518 22:25:37.971339 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:37.971377 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpgn8bpmf7.gz
+I0518 22:25:37.972491 128738667750528 genomics_writer.py:184] Writing /tmp/tmpgn8bpmf7.gz with NativeVcfWriter
+I0518 22:25:37.972649 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.974305 128738667750528 postprocess_variants.py:1845] VCF creation took 8.71896743774414e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:37.977004 128738667750528 postprocess_variants.py:1845] VCF creation took 9.438594182332357e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.025091 128738667750528 postprocess_variants.py:1525] Processing region chr12:32290859-chr12:64581718
+I0518 22:25:38.025419 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2232366681098938 minutes
+I0518 22:25:38.028613 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.028806 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.029210 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21312992175420126 minutes
+I0518 22:25:38.029287 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.029325 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpj4y9c8wh.gz
+I0518 22:25:38.034372 128738667750528 genomics_writer.py:184] Writing /tmp/tmpj4y9c8wh.gz with NativeVcfWriter
+I0518 22:25:38.037062 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2151766816775004 minutes
+I0518 22:25:38.037191 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.037228 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp0ze9_4a5.gz
+I0518 22:25:38.038351 128738667750528 genomics_writer.py:184] Writing /tmp/tmp0ze9_4a5.gz with NativeVcfWriter
+I0518 22:25:38.038488 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.039786 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.040300 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21084807316462198 minutes
+I0518 22:25:38.040432 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.040491 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpx2yf4w6q.gz
+I0518 22:25:38.041216 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.041245 128738667750528 postprocess_variants.py:1525] Processing region chr12:64581718-chr12:96872577
+I0518 22:25:38.041613 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2178690552711487 minutes
+I0518 22:25:38.041703 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.041746 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmppsqlf_3h.gz
+I0518 22:25:38.041711 128738667750528 genomics_writer.py:184] Writing /tmp/tmpx2yf4w6q.gz with NativeVcfWriter
+I0518 22:25:38.041917 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.042590 128738667750528 postprocess_variants.py:1845] VCF creation took 3.607273101806641e-05 minutes
+I0518 22:25:38.041562 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22337151368459066 minutes
+I0518 22:25:38.042881 128738667750528 genomics_writer.py:184] Writing /tmp/tmppsqlf_3h.gz with NativeVcfWriter
+I0518 22:25:38.043069 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.046000 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00014679829279581706 minutes
+I0518 22:25:38.047280 128738667750528 postprocess_variants.py:1845] VCF creation took 9.28799311319987e-05 minutes
+I0518 22:25:38.049435 128738667750528 postprocess_variants.py:1374] 1 variants written.
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.063299 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.063570 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.063650 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.063968 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22702845335006713 minutes
+I0518 22:25:38.063960 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22716152270634968 minutes
+I0518 22:25:38.064040 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.064075 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpgacjaaqy.gz
+I0518 22:25:38.064144 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.064213 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpozg0vtv4.gz
+I0518 22:25:38.065199 128738667750528 genomics_writer.py:184] Writing /tmp/tmpgacjaaqy.gz with NativeVcfWriter
+I0518 22:25:38.065349 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.065528 128738667750528 genomics_writer.py:184] Writing /tmp/tmpozg0vtv4.gz with NativeVcfWriter
+I0518 22:25:38.065715 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.066348 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.066903 128738667750528 postprocess_variants.py:1845] VCF creation took 4.764397939046224e-05 minutes
+I0518 22:25:38.066797 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.218739120165507 minutes
+I0518 22:25:38.067090 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.069002 128738667750528 postprocess_variants.py:1845] VCF creation took 8.128086725870769e-05 minutes
+I0518 22:25:38.069185 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpxrmrc0_v.gz
+I0518 22:25:38.070099 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22674749294916788 minutes
+I0518 22:25:38.070283 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.070345 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpy7wfqb5a.gz
+I0518 22:25:38.070409 128738667750528 genomics_writer.py:184] Writing /tmp/tmpxrmrc0_v.gz with NativeVcfWriter
+I0518 22:25:38.070622 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.071229 128738667750528 postprocess_variants.py:1845] VCF creation took 6.895860036214193e-05 minutes
+I0518 22:25:38.071493 128738667750528 genomics_writer.py:184] Writing /tmp/tmpy7wfqb5a.gz with NativeVcfWriter
+I0518 22:25:38.071702 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.072299 128738667750528 postprocess_variants.py:1845] VCF creation took 3.370841344197591e-05 minutes
+I0518 22:25:38.107987 128738667750528 postprocess_variants.py:1525] Processing region chr19:32290859-chr19:58617616
+I0518 22:25:38.108343 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21718199253082277 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.102657 128738667750528 postprocess_variants.py:1525] Processing region chr14:64581718-chr14:96872577
+I0518 22:25:38.114021 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22202733755111695 minutes
+I0518 22:25:38.115051 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.115450 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22725298404693603 minutes
+I0518 22:25:38.115590 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.115648 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpvkplr7t2.gz
+I0518 22:25:38.116784 128738667750528 genomics_writer.py:184] Writing /tmp/tmpvkplr7t2.gz with NativeVcfWriter
+I0518 22:25:38.117003 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.124011 128738667750528 postprocess_variants.py:1845] VCF creation took 0.0001401662826538086 minutes
+I0518 22:25:38.132632 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.133162 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2126933495203654 minutes
+I0518 22:25:38.133297 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.133382 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpcktjxs2s.gz
+I0518 22:25:38.134546 128738667750528 genomics_writer.py:184] Writing /tmp/tmpcktjxs2s.gz with NativeVcfWriter
+I0518 22:25:38.134752 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.140004 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00011169115702311197 minutes
+I0518 22:25:38.153673 128738667750528 postprocess_variants.py:1525] Processing region chr19:0-chr19:32290859
+I0518 22:25:38.154895 128738667750528 postprocess_variants.py:1525] Processing region chr20:0-chr20:32290859
+I0518 22:25:38.155204 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.155704 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22540811697642008 minutes
+I0518 22:25:38.155801 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.155858 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpk2acitdj.gz
+I0518 22:25:38.155236 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21771341959635418 minutes
+I0518 22:25:38.157048 128738667750528 genomics_writer.py:184] Writing /tmp/tmpk2acitdj.gz with NativeVcfWriter
+I0518 22:25:38.157250 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.153995 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21839276552200318 minutes
+I0518 22:25:38.161291 128738667750528 postprocess_variants.py:1845] VCF creation took 9.145736694335938e-05 minutes
+I0518 22:25:38.176863 128738667750528 postprocess_variants.py:1525] Processing region chr20:32290859-chr20:64444167
+I0518 22:25:38.177210 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.21782935857772828 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.245676 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.245974 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.246090 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22678031921386718 minutes
+I0518 22:25:38.246169 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.246209 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpdsc3bxci.gz
+I0518 22:25:38.246354 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22988458077112833 minutes
+I0518 22:25:38.246424 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.246461 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpc9ik7qbj.gz
+I0518 22:25:38.247384 128738667750528 genomics_writer.py:184] Writing /tmp/tmpdsc3bxci.gz with NativeVcfWriter
+I0518 22:25:38.247547 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.250001 128738667750528 genomics_writer.py:184] Writing /tmp/tmpc9ik7qbj.gz with NativeVcfWriter
+I0518 22:25:38.250192 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.254011 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00013058980305989584 minutes
+I0518 22:25:38.257736 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.258115 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21942811806996662 minutes
+I0518 22:25:38.258327 128738667750528 postprocess_variants.py:1845] VCF creation took 0.00019817352294921876 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.261970 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.262054 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpx0gmyjcl.gz
+I0518 22:25:38.263214 128738667750528 genomics_writer.py:184] Writing /tmp/tmpx0gmyjcl.gz with NativeVcfWriter
+I0518 22:25:38.263364 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.263954 128738667750528 postprocess_variants.py:1845] VCF creation took 3.350178400675456e-05 minutes
+I0518 22:25:38.276392 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.276950 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.21999215682347614 minutes
+I0518 22:25:38.277057 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.277112 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpbv4y07vi.gz
+I0518 22:25:38.278261 128738667750528 genomics_writer.py:184] Writing /tmp/tmpbv4y07vi.gz with NativeVcfWriter
+I0518 22:25:38.278461 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.282245 128738667750528 postprocess_variants.py:1845] VCF creation took 8.636713027954102e-05 minutes
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.312546 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.313044 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2253445068995158 minutes
+I0518 22:25:38.313163 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.313219 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpyf8vgpr9.gz
+I0518 22:25:38.314538 128738667750528 genomics_writer.py:184] Writing /tmp/tmpyf8vgpr9.gz with NativeVcfWriter
+I0518 22:25:38.314752 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.315403 128738667750528 postprocess_variants.py:1845] VCF creation took 3.744363784790039e-05 minutes
+I0518 22:25:38.317099 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.317545 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22111865282058715 minutes
+I0518 22:25:38.317646 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.317701 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmprxp488ml.gz
+I0518 22:25:38.318830 128738667750528 genomics_writer.py:184] Writing /tmp/tmprxp488ml.gz with NativeVcfWriter
+I0518 22:25:38.319028 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.319586 128738667750528 postprocess_variants.py:1845] VCF creation took 3.24408213297526e-05 minutes
+I0518 22:25:38.327083 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.327379 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.2203323006629944 minutes
+I0518 22:25:38.327441 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.327473 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpaj8g0w65.gz
+I0518 22:25:38.328271 128738667750528 genomics_writer.py:184] Writing /tmp/tmpaj8g0w65.gz with NativeVcfWriter
+I0518 22:25:38.328372 128738667750528 postprocess_variants.py:1377] Total variants written: 0
+I0518 22:25:38.328910 128738667750528 postprocess_variants.py:1845] VCF creation took 2.4680296579996745e-05 minutes
+I0518 22:25:38.603924 128738667750528 postprocess_variants.py:1525] Processing region chrX:0-chrX:32290859
+I0518 22:25:38.604205 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22324566841125487 minutes
+I0518 22:25:38.605031 128738667750528 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I0518 22:25:38.605104 128738667750528 postprocess_variants.py:1544] Processed 81086 variants.
+I0518 22:25:38.632583 128738667750528 postprocess_variants.py:1525] Processing region chrX:64581718-chrX:96872577
+I0518 22:25:38.632861 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.2228234052658081 minutes
+I0518 22:25:38.633721 128738667750528 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I0518 22:25:38.633807 128738667750528 postprocess_variants.py:1544] Processed 70762 variants.
+I0518 22:25:38.767230 128738667750528 postprocess_variants.py:1525] Processing region chrX:96872577-chrX:129163436
+I0518 22:25:38.767575 128738667750528 postprocess_variants.py:1532] CVO sorting took 0.22456920544306438 minutes
+I0518 22:25:38.768685 128738667750528 postprocess_variants.py:1536] Transforming call_variants_output to variants.
+I0518 22:25:38.768787 128738667750528 postprocess_variants.py:1544] Processed 61109 variants.
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.806926 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.807204 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22662906646728515 minutes
+I0518 22:25:38.807257 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.807285 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmp2uv9_62e.gz
+I0518 22:25:38.808017 128738667750528 genomics_writer.py:184] Writing /tmp/tmp2uv9_62e.gz with NativeVcfWriter
+I0518 22:25:38.814346 128738667750528 postprocess_variants.py:1374] 1 variants written.
+I0518 22:25:38.814829 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.815163 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22586186329523722 minutes
+I0518 22:25:38.815221 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.815253 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpqxg682m2.gz
+[W::hts_idx_load3] The index file is older than the data file: /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz.tbi
+I0518 22:25:38.815989 128738667750528 genomics_writer.py:184] Writing /tmp/tmpqxg682m2.gz with NativeVcfWriter
+I0518 22:25:38.819530 128738667750528 postprocess_variants.py:1374] 1 variants written.
+I0518 22:25:38.856391 128738667750528 genomics_reader.py:223] Reading /opt/models/deepsomatic/pons/PON_dbsnp138_gnomad_ILMN1000g_pon.vcf.gz with NativeVcfReader
+I0518 22:25:38.857044 128738667750528 postprocess_variants.py:1790] Processing variants (and writing to temporary files) took 0.22606040636698405 minutes
+I0518 22:25:38.857136 128738667750528 postprocess_variants.py:1833] Writing variants to somatic VCF.
+I0518 22:25:38.857176 128738667750528 postprocess_variants.py:1360] Writing output to VCF file: /tmp/tmpr9ogdfg5.gz
+I0518 22:25:38.858213 128738667750528 genomics_writer.py:184] Writing /tmp/tmpr9ogdfg5.gz with NativeVcfWriter
+I0518 22:25:38.861797 128738667750528 postprocess_variants.py:1374] 1 variants written.
+I0518 22:25:48.659706 128738667750528 postprocess_variants.py:1377] Total variants written: 59768
+I0518 22:25:48.661920 128738667750528 postprocess_variants.py:1845] VCF creation took 0.1772106965382894 minutes
+I0518 22:25:50.924587 128738667750528 postprocess_variants.py:1377] Total variants written: 50103
+I0518 22:25:50.926887 128738667750528 postprocess_variants.py:1845] VCF creation took 0.2791254878044128 minutes
+I0518 22:25:52.787365 128738667750528 postprocess_variants.py:1377] Total variants written: 67936
+I0518 22:25:52.789192 128738667750528 postprocess_variants.py:1845] VCF creation took 0.23289964199066163 minutes
+I0518 22:25:53.645114 128738667750528 postprocess_variants.py:1377] Total variants written: 57622
+I0518 22:25:53.646895 128738667750528 postprocess_variants.py:1845] VCF creation took 0.24649604161580405 minutes
+I0518 22:25:54.884962 128738667750528 postprocess_variants.py:1377] Total variants written: 76717
+I0518 22:25:54.887693 128738667750528 postprocess_variants.py:1845] VCF creation took 0.2680072546005249 minutes
+Checking the headers of 96 files.
+Done, the headers are compatible.
+I0518 22:25:55.465923 128738667750528 postprocess_variants.py:2368] Indexing VCF and gVCF took 0.004272520542144775 minutes.
+
+real	0m38.849s
+user	3m5.205s
+sys	0m4.879s
+Mon May 18 10:25:56 PM BST 2026
+chrX done
