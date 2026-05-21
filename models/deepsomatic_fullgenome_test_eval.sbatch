@@ -1,8 +1,8 @@
 #!/bin/bash
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
-#SBATCH --time=48:00:00
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=16G
+#SBATCH --time=00:30:00
 #SBATCH --output=slurm_%j.out
 #SBATCH --error=slurm_%j.err
 
@@ -10,6 +10,7 @@ BCFTOOLS_BIN=../tools/bcftools.sif
 HAPPY_BIN=../tools/happy.sif
 REFERENCE=../data/bams/GRCh38_no_alt_analysis_set.fasta
 TRUTH_VCF=../data/groundtruth_vcfs/HCC1395_DeepSomatic_HCC1395-model_somatic-only.vcf.gz
+RESTRICTION_BED=../data/groundtruth_vcfs/HCC1395_high-confidence-regions_DeepSomatic-multicancer-model-v2.bed
 PREDICTED_VCF=output/all_chroms.vcf.gz
 
 date
@@ -28,14 +29,44 @@ apptainer run ${BCFTOOLS_BIN} bcftools concat \
 -o ${PREDICTED_VCF}
 
 date
-echo "Running som.py"
-apptainer run ${HAPPY_BIN} /opt/hap.py/bin/som.py \
+echo "Running som.py all all"
+apptainer run --env HGREF=${REFERENCE} ${HAPPY_BIN} /opt/hap.py/bin/som.py \
 ${TRUTH_VCF} \
 ${PREDICTED_VCF} \
---reference ${REFERENCE} \
 --normalize-all \
 --feature-table generic \
--o output/sompy.out
+-o output/sompy_all_all.out
+
+date
+echo "Running som.py all chr1"
+apptainer run --env HGREF=${REFERENCE} ${HAPPY_BIN} /opt/hap.py/bin/som.py \
+${TRUTH_VCF} \
+${PREDICTED_VCF} \
+--location chr1 \
+--normalize-all \
+--feature-table generic \
+-o output/sompy_all_chr1.out
+
+date
+echo "Running som.py high confidence ground truth all"
+apptainer run --env HGREF=${REFERENCE} ${HAPPY_BIN} /opt/hap.py/bin/som.py \
+${TRUTH_VCF} \
+${PREDICTED_VCF} \
+--restrict-regions ${RESTRICTION_BED} \
+--normalize-all \
+--feature-table generic \
+-o output/sompy_regions_all.out
+
+date
+echo "Running som.py high confidence ground truth chr1"
+apptainer run --env HGREF=${REFERENCE} ${HAPPY_BIN} /opt/hap.py/bin/som.py \
+${TRUTH_VCF} \
+${PREDICTED_VCF} \
+--restrict-regions ${RESTRICTION_BED} \
+--location chr1 \
+--normalize-all \
+--feature-table generic \
+-o output/sompy_regions_chr1.out
 
 date
 echo "All done"
