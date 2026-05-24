@@ -1,16 +1,16 @@
 #!/bin/bash
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=16G
-#SBATCH --time=00:30:00
+#SBATCH --mem=8G
+#SBATCH --time=00:15:00
 #SBATCH --output=slurm_%j.out
 #SBATCH --error=slurm_%j.err
 
 BCFTOOLS_BIN=../tools/bcftools.sif
 HAPPY_BIN=../tools/happy.sif
 REFERENCE=../data/bams/GRCh38_no_alt_analysis_set.fasta
-TRUTH_VCF=../data/groundtruth_vcfs/HCC1395_DeepSomatic_HCC1395-model_somatic-only.vcf.gz
-RESTRICTION_BED=../data/groundtruth_vcfs/HCC1395_high-confidence-regions_DeepSomatic-multicancer-model-v2.bed
+TRUTH_VCF=../data/groundtruth_vcfs/seqc2/high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz
+RESTRICTION_BED=../data/groundtruth_vcfs/seqc2/High-Confidence_Regions_v1.2.bed
 PREDICTED_VCF=output/all_chroms.vcf.gz
 
 date
