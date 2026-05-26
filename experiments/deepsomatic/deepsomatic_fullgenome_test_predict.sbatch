@@ -28,7 +28,7 @@ apptainer run --env TF_CPP_MIN_LOG_LEVEL=2 --bind /usr/lib/locale/ ${DEEPSOMATIC
 --num_shards=${SLURM_CPUS_PER_TASK} \
 --output_vcf=output/${CHROM}.vcf.gz \
 --intermediate_results_dir=workdir/cache_${CHROM} \
---logging_dir=workdir/logs_${CHROM} 
+--logging_dir=workdir/logs_${CHROM}
 
 date
 echo "${CHROM} done"
