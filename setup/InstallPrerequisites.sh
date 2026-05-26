@@ -27,6 +27,7 @@ echo "Installing DeepSomatic"
 mkdir -p models
 cd models
 apptainer pull docker://google/deepsomatic:1.10.0-gpu
+apptainer pull docker://hkubal/clairs-to:v0.4.4
 cd ..
 
 echo "Installing hap.py"
