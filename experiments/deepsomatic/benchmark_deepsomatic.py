@@ -7,21 +7,35 @@ import click
 
 @click.command()
 @click.argument("experiment_path", type=click.Path(path_type=pathlib.Path))
-@click.argument("truth_vcf", type=click.Path(exists=True))
-@click.argument("restriction_bed", type=click.Path(exists=True))
-@click.argument("tumour_bam", type=click.Path(exists=False))
+@click.argument("truth_vcf_str", type=click.Path(path_type=pathlib.Path))
+@click.argument("restriction_bed_str", type=click.Path(path_type=pathlib.Path))
+@click.argument("tumour_bam_str", type=click.Path(path_type=pathlib.Path))
 @click.argument("model_type", type=str)
 def main(
     experiment_path: pathlib.Path,
-    truth_vcf: str,
-    restriction_bed: str,
-    tumour_bam: str,
+    truth_vcf_str: str,
+    restriction_bed_str: str,
+    tumour_bam_str: str,
     model_type: str,
 ):
-    REFERENCE = "../data/bams/GRCh38_no_alt_analysis_set.fasta"
-    experiment_path.mkdir(parents=True)
-    (experiment_path / "output").mkdir()
-    (experiment_path / "workdir").mkdir()
+    ROOT = pathlib.Path("/home/s2889856/diss-code/")
+
+    def make_absolute_path(relative_path: str):
+        abs_path = ROOT / relative_path
+        if not abs_path.exists():
+            raise FileNotFoundError(f"{abs_path} does not exist")
+        return abs_path
+
+    REFERENCE = make_absolute_path("data/bams/GRCh38_no_alt_analysis_set.fasta")
+    DEEPSOMATIC_BIN = make_absolute_path("models/deepsomatic_1.10.0-gpu.sif")
+    BCFTOOLS_BIN = make_absolute_path("tools/bcftools.sif")
+    HAPPY_BIN = make_absolute_path("tools/happy.sif")
+    truth_vcf = make_absolute_path(truth_vcf_str)
+    restriction_bed = make_absolute_path(restriction_bed_str)
+    tumour_bam = make_absolute_path(tumour_bam_str)
+
+    experiment_path = ROOT / "experiments" / "deepsomatic" / experiment_path
+    (experiment_path / "output").mkdir(parents=True)
 
     predict_sbatch_path = experiment_path / "predict.sbatch"
     with predict_sbatch_path.open("w") as f:
@@ -31,10 +45,10 @@ def main(
         f.write("#SBATCH --ntasks=1\n")
         f.write("#SBATCH --cpus-per-task=8\n")
         f.write("#SBATCH --mem=16G\n")
-        f.write("#SBATCH --time=00:04:00\n")
+        f.write("#SBATCH --time=08:00:00\n")
         f.write("#SBATCH --output=slurm_%A_%a.out\n")
         f.write("#SBATCH --error=slurm_%A_%a.err\n")
-        f.write("DEEPSOMATIC_BIN=deepsomatic_1.10.0-gpu.sif\n")
+        f.write(f"DEEPSOMATIC_BIN={DEEPSOMATIC_BIN}\n")
         f.write(f"REFERENCE={REFERENCE}\n")
         f.write(f"TUMOUR_BAM={tumour_bam}\n")
         f.write("\n")
@@ -54,8 +68,7 @@ def main(
         f.write("--use_default_pon_filtering=true \\\n")
         f.write("--num_shards=${SLURM_CPUS_PER_TASK} \\\n")
         f.write("--output_vcf=output/${CHROM}.vcf.gz \\\n")
-        f.write("--intermediate_results_dir=workdir/cache_${CHROM} \\\n")
-        f.write("--logging_dir=workdir/logs_${CHROM}\n")
+        f.write("--logging_dir=logs_${CHROM}\n")
         f.write("\n")
         f.write("date\n")
         f.write('echo "${CHROM} done"\n')
@@ -71,8 +84,8 @@ def main(
         f.write("#SBATCH --output=slurm_%j.out\n")
         f.write("#SBATCH --error=slurm_%j.err\n")
         f.write("\n")
-        f.write("BCFTOOLS_BIN=../tools/bcftools.sif\n")
-        f.write("HAPPY_BIN=../tools/happy.sif\n")
+        f.write(f"BCFTOOLS_BIN={BCFTOOLS_BIN}\n")
+        f.write(f"HAPPY_BIN={HAPPY_BIN}\n")
         f.write(f"REFERENCE={REFERENCE}\n")
         f.write(f"TRUTH_VCF={truth_vcf}\n")
         f.write(f"RESTRICTION_BED={restriction_bed}\n")
@@ -118,8 +131,6 @@ def main(
             f.write("\n")
         f.write("date\n")
         f.write('echo "All done"\n')
-        f.write("\n")
-        f.write("\n")
 
     submit_script_path = experiment_path / "submit.bash"
     with submit_script_path.open("w") as f:
@@ -127,6 +138,10 @@ def main(
         f.write("\n")
         f.write("ARRAY_JOB_ID=$(sbatch --parsable predict.sbatch)\n")
         f.write("sbatch --dependency=afterok:${ARRAY_JOB_ID} eval.sbatch\n")
+    print("Slurm scripts generated")
+    print(
+        f'When you are ready please "cd {experiment_path}" then "bash submit.bash" to submit the jobs to the cluster'
+    )
 
 
 if __name__ == "__main__":
