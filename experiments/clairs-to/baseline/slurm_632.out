@@ -1,0 +1,32 @@
+Thu May 28 04:58:17 PM BST 2026
+Merging VCFs
+Thu May 28 04:58:21 PM BST 2026
+Running som.py all, all
+
+      type  total.truth  total.query   tp    fp     fn  unk  ambi    recall  recall_lower  recall_upper   recall2  precision  precision_lower  precision_upper  na  ambiguous  fp.region.size   fp.rate
+0   indels         1625         2800  911  1889    714    0     0  0.560615      0.536394      0.584621  0.560615   0.325357         0.308191         0.342884   0          0      2875001522  0.657043
+1     SNVs        39447            0    0     0  39447    0     0  0.000000      0.000000      0.000094  0.000000   0.000000         0.000000         1.000000 NaN        NaN      2875001522  0.000000
+5  records        41072         2800  911  1889  40161    0     0  0.022181      0.020790      0.023639  0.022181   0.325357         0.308191         0.342884   0          0      2875001522  0.657043
+Thu May 28 04:59:55 PM BST 2026
+Running som.py all, chr1
+
+      type  total.truth  total.query  tp   fp    fn  unk  ambi    recall  recall_lower  recall_upper   recall2  precision  precision_lower  precision_upper  na  ambiguous  fp.region.size  fp.rate
+0   indels          133          215  82  133    51    0     0  0.616541      0.532124      0.695948  0.616541   0.381395         0.318405         0.447555   0          0       248956422  0.53423
+1     SNVs         3440            0   0    0  3440    0     0  0.000000      0.000000      0.001072  0.000000   0.000000         0.000000         1.000000 NaN        NaN       248956422  0.00000
+5  records         3573          215  82  133  3491    0     0  0.022950      0.018419      0.028253  0.022950   0.381395         0.318405         0.447555   0          0       248956422  0.53423
+Thu May 28 05:00:12 PM BST 2026
+Running som.py highconf, all
+
+      type  total.truth  total.query   tp    fp     fn  unk  ambi    recall  recall_lower  recall_upper   recall2  precision  precision_lower  precision_upper  na  ambiguous  fp.region.size   fp.rate
+0   indels         1626         1943  911  1032    715    0     0  0.560271      0.536056      0.584271  0.560271   0.468863         0.446734         0.491084   0          0      2875001522  0.358956
+1     SNVs        39447            0    0     0  39447    0     0  0.000000      0.000000      0.000094  0.000000   0.000000         0.000000         1.000000 NaN        NaN      2875001522  0.000000
+5  records        41073         1943  911  1032  40162    0     0  0.022180      0.020789      0.023638  0.022180   0.468863         0.446734         0.491084   0          0      2875001522  0.358956
+Thu May 28 05:01:25 PM BST 2026
+Running som.py highconf, chr1
+
+      type  total.truth  total.query  tp  fp    fn  unk  ambi    recall  recall_lower  recall_upper   recall2  precision  precision_lower  precision_upper  na  ambiguous  fp.region.size   fp.rate
+0   indels          133          165  82  83    51    0     0  0.616541      0.532124      0.695948  0.616541    0.49697         0.421288         0.572757   0          0       248956422  0.333392
+1     SNVs         3440            0   0   0  3440    0     0  0.000000      0.000000      0.001072  0.000000    0.00000         0.000000         1.000000 NaN        NaN       248956422  0.000000
+5  records         3573          165  82  83  3491    0     0  0.022950      0.018419      0.028253  0.022950    0.49697         0.421288         0.572757   0          0       248956422  0.333392
+Thu May 28 05:01:47 PM BST 2026
+All done

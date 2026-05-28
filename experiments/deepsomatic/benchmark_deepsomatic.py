@@ -32,10 +32,17 @@ class DeepSomaticBenchmarker(CallerBenchmarker):
             "--output_vcf=output/${CHROM}.vcf.gz",
             "--logging_dir=logs_${CHROM}",
         ]
-        self.VCFS_PATHS = [
-            f"output/chr{chrom}.vcf.gz\n"
-            for chrom in itertools.chain(range(1, 23), ("X", "Y"))
-        ]
+
+    def enumerate_vcfs_paths(self) -> list[pathlib.Path]:
+        listing_path = self.experiment_path / "vcfs.txt"
+        with open(listing_path, "w") as f:
+            f.writelines(
+                [
+                    f"output/chr{chrom}.vcf.gz\n"
+                    for chrom in itertools.chain(range(1, 23), ("X", "Y"))
+                ]
+            )
+        return [listing_path]
 
 
 @click.command()

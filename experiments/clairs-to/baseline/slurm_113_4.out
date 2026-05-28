@@ -1,0 +1,583 @@
+saxa.inf.ed.ac.uk
+Thu May 28 07:31:28 AM BST 2026
+Running ClairS-TO chr5
+
+[INFO] --include_all_ctgs not enabled, use chr{1..22,X,Y} and {1..22,X,Y} by default
+[INFO] Call variants in contigs: chr5
+[INFO] Number of chunks for each contig: 37
+[COMMAND] /opt/bin/run_clairs_to --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --threads 8 --platform ilmn_ssrs --output_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5 --ctg_name chr5 --qual 4 --qual_cutoff_phaseable_region 4 --qual_cutoff_unphaseable_region 4 --snv_min_af 0.05 --indel_min_af 0.05 --min_coverage 4 --min_bq 0 --chunk_size 5000000 --remove_intermediate_dir --panel_of_normals /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/gnomad.r2.1.af-ge-0.001.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/dbsnp.b138.non-somatic.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/1000g-pon.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz --panel_of_normals_require_allele_matching True,True,False,False --snv_pileup_affirmative_model_path /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/pileup_affirmative.pkl --snv_pileup_negational_model_path /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/pileup_negational.pkl --indel_pileup_affirmative_model_path /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/indel/pileup_affirmative.pkl --indel_pileup_negational_model_path /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/indel/pileup_negational.pkl --longphase /opt/micromamba/envs/clairs-to/bin/longphase --whatshap /opt/micromamba/envs/clairs-to/bin/whatshap --conda_prefix /opt/micromamba/envs/clairs-to 
+
+
+[INFO] CALLER VERSION: 0.4.4
+[INFO] TUMOR BAM FILE PATH: /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam
+[INFO] REFERENCE FILE PATH: /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta
+[INFO] PLATFORM: ilmn_ssrs
+[INFO] THREADS: 8
+[INFO] OUTPUT FOLDER: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5
+[INFO] SNV OUTPUT VCF PATH: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/snv.vcf.gz
+[INFO] INDEL OUTPUT VCF PATH: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/indel.vcf.gz
+[INFO] SNV MINIMUM AF: 0.05
+[INFO] INDEL MINIMUM AF: 0.05
+[INFO] SNV PILEUP AFFIRMATIVE MODEL PATH: /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/pileup_affirmative.pkl
+[INFO] SNV PILEUP NEGATIONAL MODEL PATH: /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/pileup_negational.pkl
+[INFO] INDEL PILEUP AFFIRMATIVE MODEL PATH: /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/indel/pileup_affirmative.pkl
+[INFO] INDEL PILEUP NEGATIONAL MODEL PATH: /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/indel/pileup_negational.pkl
+[INFO] BED FILE PATH: None
+[INFO] SPECIFIED REGIONS FOR CALLING: None
+[INFO] CONTIGS FOR CALLING: chr5
+[INFO] ENABLE INCLUDING ALL CTGS FOR CALLING: False
+[INFO] GENOTYPING MODE VCF FILE PATH: None
+[INFO] HYBRID MODE VCF FILE PATH: None
+[INFO] PANEL OF NORMALS: /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/gnomad.r2.1.af-ge-0.001.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/dbsnp.b138.non-somatic.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/1000g-pon.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz
+[INFO] PANEL OF NORMALS REQUIRE ALLELE MATCHING: True,True,False,False
+[INFO] CHUNK SIZE: 5000000
+[INFO] CONDA BINARY PREFIX: /opt/micromamba/envs/clairs-to
+[INFO] SAMTOOLS BINARY PATH: samtools
+[INFO] PYTHON BINARY PATH: python3
+[INFO] PYPY BINARY PATH: pypy3
+[INFO] PARALLEL BINARY PATH: parallel
+[INFO] LONGPHASE BINARY PATH: /opt/micromamba/envs/clairs-to/bin/longphase
+[INFO] WHATSHAP BINARY PATH: /opt/micromamba/envs/clairs-to/bin/whatshap
+[INFO] ENABLE DRY RUN: False
+[INFO] ENABLE REMOVING INTERMEDIATE FILES: True
+[INFO] DISABLE INTERMEDIATE PHASING: False
+[INFO] DISABLE INDEL CALLING: False
+[INFO] ENABLE PRINTING REFERENCE CALLS: False
+[INFO] ENABLE APPLYING REALIGNMENT: True
+[INFO] ENABLE APPLYING POSTFILTERING: True
+[INFO] ENABLE APPLYING HAPLOTYPE FILTERING: True
+[INFO] DISABLE APPLYING VERDICT: False
+[INFO] DISABLE APPLYING NON-SOMATIC TAGGING: False
+[INFO] DISABLE PRINTING NON-SOMATIC CALLS: False
+[INFO] SKIP PON FILE MD5 (non-somatic tagging): False
+
+[INFO] STEP 1: Extract Variant Candidates from Tumor BAM
+[INFO] RUN THE FOLLOWING COMMAND:
+( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_1_extract_tumor_candidates.log -C " " -j 8 pypy3 /opt/bin/clairs_to.py extract_candidates_calling --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --samtools samtools --snv_min_af 0.05 --indel_min_af 0.05 --chunk_id {2}  --chunk_num {3}  --ctg_name {1}  --platform ilmn --min_coverage 4 --min_bq 0 --bed_fn_source None --bed_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/split_beds/{1} --call_indels_only_in_these_regions /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/split_indel_beds/{1} --select_indel_candidates True --candidates_folder /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates --output_depth True  --genotyping_mode_vcf_fn None --hybrid_mode_vcf_fn None :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CHUNK_LIST ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/1_EC.log && pypy3 /opt/bin/clairs_to.py concat_files --input_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates --input_prefix SNV_CANDIDATES_FILE_ --output_fn SNV_CANDIDATES_FILES
+
+[INFO] chr5 chunk 7/37: Total SNV candidates found: 10039, total Indel candidates found: 1594
+[INFO] chr5 chunk 4/37: Total SNV candidates found: 9389, total Indel candidates found: 1744
+[INFO] chr5 chunk 5/37: Total SNV candidates found: 9730, total Indel candidates found: 1732
+[INFO] chr5 chunk 0/37: Total SNV candidates found: 14862, total Indel candidates found: 1912
+[INFO] chr5 chunk 1/37: Total SNV candidates found: 11798, total Indel candidates found: 1813
+[INFO] chr5 chunk 2/37: Total SNV candidates found: 9628, total Indel candidates found: 1558
+[INFO] chr5 chunk 3/37: Total SNV candidates found: 9936, total Indel candidates found: 1859
+[INFO] chr5 chunk 9/37: Total SNV candidates found: 7064, total Indel candidates found: 538
+[INFO] chr5 chunk 8/37: Total SNV candidates found: 8588, total Indel candidates found: 1360
+[INFO] chr5 chunk 10/37: Total SNV candidates found: 13323, total Indel candidates found: 1097
+[INFO] chr5 chunk 6/37: Total SNV candidates found: 10802, total Indel candidates found: 1843
+[INFO] chr5 chunk 14/37: Total SNV candidates found: 4682, total Indel candidates found: 802
+[INFO] chr5 chunk 12/37: Total SNV candidates found: 6484, total Indel candidates found: 993
+[INFO] chr5 chunk 11/37: Total SNV candidates found: 8217, total Indel candidates found: 1412
+[INFO] chr5 chunk 15/37: Total SNV candidates found: 7645, total Indel candidates found: 1146
+[INFO] chr5 chunk 16/37: Total SNV candidates found: 8497, total Indel candidates found: 1487
+[INFO] chr5 chunk 13/37: Total SNV candidates found: 7415, total Indel candidates found: 1203
+[INFO] chr5 chunk 17/37: Total SNV candidates found: 7466, total Indel candidates found: 1253
+[INFO] chr5 chunk 21/37: Total SNV candidates found: 7105, total Indel candidates found: 1123
+[INFO] chr5 chunk 20/37: Total SNV candidates found: 8716, total Indel candidates found: 1344
+[INFO] chr5 chunk 19/37: Total SNV candidates found: 6407, total Indel candidates found: 994
+[INFO] chr5 chunk 18/37: Total SNV candidates found: 5892, total Indel candidates found: 901
+[INFO] chr5 chunk 22/37: Total SNV candidates found: 7459, total Indel candidates found: 1034
+[INFO] chr5 chunk 23/37: Total SNV candidates found: 8896, total Indel candidates found: 1196
+[INFO] chr5 chunk 24/37: Total SNV candidates found: 7459, total Indel candidates found: 1089
+[INFO] chr5 chunk 25/37: Total SNV candidates found: 7780, total Indel candidates found: 1185
+[INFO] chr5 chunk 26/37: Total SNV candidates found: 7359, total Indel candidates found: 1094
+[INFO] chr5 chunk 27/37: Total SNV candidates found: 6915, total Indel candidates found: 940
+[INFO] chr5 chunk 28/37: Total SNV candidates found: 7862, total Indel candidates found: 1383
+[INFO] chr5 chunk 29/37: Total SNV candidates found: 6889, total Indel candidates found: 1173
+[INFO] chr5 chunk 31/37: Total SNV candidates found: 7210, total Indel candidates found: 1111
+[INFO] chr5 chunk 30/37: Total SNV candidates found: 7026, total Indel candidates found: 1089
+[INFO] chr5 chunk 32/37: Total SNV candidates found: 8086, total Indel candidates found: 1371
+[INFO] chr5 chunk 33/37: Total SNV candidates found: 7322, total Indel candidates found: 1231
+[INFO] chr5 chunk 34/37: Total SNV candidates found: 7455, total Indel candidates found: 1228
+[INFO] chr5 chunk 35/37: Total SNV candidates found: 9212, total Indel candidates found: 1546
+[INFO] chr5 chunk 36/37: Total SNV candidates found: 10647, total Indel candidates found: 1573
+[faidx] Truncated sequence: chr5:176630840-181539280
+
+[INFO] STEP 2: SNV Pileup Model Calling
+[INFO] Create Tensors for SNV Pileup Affirmative Model
+[INFO] RUN THE FOLLOWING COMMAND:
+( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_2-1_create_tensor_affirmative_snv.log -j 8 pypy3 /opt/bin/clairs_to.py create_tensor_pileup_calling --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --ctg_name {1/.} --min_bq 0 --samtools samtools --candidates_bed_regions {1} --tensor_can_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_affirmative/{1/}  --platform ilmn :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates/SNV_CANDIDATES_FILES ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/2-1_CPT_Affirmative_SNV.log
+
+[INFO] chr5  Tensors generated: 7064
+[INFO] chr5  Tensors generated: 6889
+[INFO] chr5  Tensors generated: 7026
+[INFO] chr5  Tensors generated: 8896
+[INFO] chr5  Tensors generated: 8217
+[INFO] chr5  Tensors generated: 8497
+[INFO] chr5  Tensors generated: 7459
+[INFO] chr5  Tensors generated: 9936
+[INFO] chr5  Tensors generated: 5892
+[INFO] chr5  Tensors generated: 4862
+[INFO] chr5  Tensors generated: 8716
+[INFO] chr5  Tensors generated: 6484
+[INFO] chr5  Tensors generated: 9389
+[INFO] chr5  Tensors generated: 39
+[INFO] chr5  Tensors generated: 7455
+[INFO] chr5  Tensors generated: 7322
+[INFO] chr5  Tensors generated: 10000
+[INFO] chr5  Tensors generated: 7645
+[INFO] chr5  Tensors generated: 6915
+[INFO] chr5  Tensors generated: 647
+[INFO] chr5  Tensors generated: 7466
+[INFO] chr5  Tensors generated: 7780
+[INFO] chr5  Tensors generated: 7862
+[INFO] chr5  Tensors generated: 7210
+[INFO] chr5  Tensors generated: 10000
+[INFO] chr5  Tensors generated: 7459
+[INFO] chr5  Tensors generated: 9730
+[INFO] chr5  Tensors generated: 10000
+[INFO] chr5  Tensors generated: 3323
+[INFO] chr5  Tensors generated: 802
+[INFO] chr5  Tensors generated: 4682
+[INFO] chr5  Tensors generated: 7359
+[INFO] chr5  Tensors generated: 8588
+[INFO] chr5  Tensors generated: 9628
+[INFO] chr5  Tensors generated: 1798
+[INFO] chr5  Tensors generated: 9212
+[INFO] chr5  Tensors generated: 8086
+[INFO] chr5  Tensors generated: 7105
+[INFO] chr5  Tensors generated: 10000
+[INFO] chr5  Tensors generated: 7415
+[INFO] chr5  Tensors generated: 6407
+[INFO] chr5  Tensors generated: 10000
+[INFO] chr5  Tensors generated: 10000
+
+[INFO] Create Tensors for SNV Pileup Negational Model
+[INFO] RUN THE FOLLOWING COMMAND:
+ln -sf /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_affirmative/*_snv /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_negational/
+
+
+[INFO] SNV Pileup Model Prediction along with Affirmative & Negational Model
+[INFO] RUN THE FOLLOWING COMMAND:
+( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_2-2_predict_snv.log -j 8 python3 /opt/bin/clairs_to.py predict --tensor_fn_acgt /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_affirmative/{1/}  --tensor_fn_nacgt /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_negational/{1/}  --predict_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/predict/{1/}  --chkpnt_fn_acgt /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/pileup_affirmative.pkl --chkpnt_fn_nacgt /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/pileup_negational.pkl --use_gpu False --platform ilmn --ctg_name {1/.} --pileup  --disable_indel_calling True :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates/SNV_CANDIDATES_FILES ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/2-2_PREDICT_SNV.log
+
+[INFO] chr5 total processed positions: 6889, time elapsed: 33.7s
+[INFO] chr5 total processed positions: 7064, time elapsed: 34.2s
+[INFO] chr5 total processed positions: 7026, time elapsed: 34.6s
+[INFO] chr5 total processed positions: 8217, time elapsed: 38.5s
+[INFO] chr5 total processed positions: 8497, time elapsed: 39.6s
+[INFO] chr5 total processed positions: 8896, time elapsed: 40.8s
+[INFO] chr5 total processed positions: 9389, time elapsed: 42.3s
+[INFO] chr5 total processed positions: 9936, time elapsed: 44.3s
+[INFO] chr5 total processed positions: 4862, time elapsed: 20.5s
+[INFO] chr5 total processed positions: 7459, time elapsed: 29.0s
+[INFO] chr5 total processed positions: 5892, time elapsed: 23.6s
+[INFO] chr5 total processed positions: 6484, time elapsed: 25.5s
+[INFO] chr5 total processed positions: 7322, time elapsed: 28.8s
+[INFO] chr5 total processed positions: 39, time elapsed: 1.9s
+[INFO] chr5 total processed positions: 8716, time elapsed: 34.0s
+[INFO] chr5 total processed positions: 7455, time elapsed: 28.3s
+[INFO] chr5 total processed positions: 10000, time elapsed: 38.7s
+[INFO] chr5 total processed positions: 647, time elapsed: 4.9s
+[INFO] chr5 total processed positions: 7645, time elapsed: 28.4s
+[INFO] chr5 total processed positions: 6915, time elapsed: 26.4s
+[INFO] chr5 total processed positions: 10000, time elapsed: 37.4s
+[INFO] chr5 total processed positions: 7466, time elapsed: 28.9s
+[INFO] chr5 total processed positions: 7780, time elapsed: 29.9s
+[INFO] chr5 total processed positions: 7210, time elapsed: 27.0s
+[INFO] chr5 total processed positions: 9730, time elapsed: 37.0s
+[INFO] chr5 total processed positions: 10000, time elapsed: 37.5s
+[INFO] chr5 total processed positions: 7862, time elapsed: 29.5s
+[INFO] chr5 total processed positions: 7459, time elapsed: 28.3s
+[INFO] chr5 total processed positions: 3323, time elapsed: 15.7s
+[INFO] chr5 total processed positions: 802, time elapsed: 4.9s
+[INFO] chr5 total processed positions: 4682, time elapsed: 20.5s
+[INFO] chr5 total processed positions: 8588, time elapsed: 34.9s
+[INFO] chr5 total processed positions: 9628, time elapsed: 39.0s
+[INFO] chr5 total processed positions: 7359, time elapsed: 30.2s
+[INFO] chr5 total processed positions: 10000, time elapsed: 39.5s
+[INFO] chr5 total processed positions: 1798, time elapsed: 8.8s
+[INFO] chr5 total processed positions: 10000, time elapsed: 39.2s
+[INFO] chr5 total processed positions: 8086, time elapsed: 31.6s
+[INFO] chr5 total processed positions: 9212, time elapsed: 35.3s
+[INFO] chr5 total processed positions: 7105, time elapsed: 26.8s
+[INFO] chr5 total processed positions: 6407, time elapsed: 23.2s
+[INFO] chr5 total processed positions: 10000, time elapsed: 36.5s
+[INFO] chr5 total processed positions: 7415, time elapsed: 26.4s
+
+[INFO] SNV Pileup Model Calling Variants
+[INFO] RUN THE FOLLOWING COMMAND:
+( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_2-3_call_variants_snv.log -j 8 python3 /opt/bin/clairs_to.py call_variants --predict_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/predict/{1/}  --call_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/p_{1/}.vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --platform ilmn --likelihood_matrix_data /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn/likelihood_matrix.txt  --disable_indel_calling True :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates/SNV_CANDIDATES_FILES ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/2-3_CALL_VARIANTS_SNV.log
+
+[INFO] Calling tumor-only somatic variants from chr5.9_0_1_snv ...
+[INFO] Total time elapsed: 0.83 s
+[INFO] Calling tumor-only somatic variants from chr5.29_0_1_snv ...
+[INFO] Total time elapsed: 0.85 s
+[INFO] Calling tumor-only somatic variants from chr5.30_0_1_snv ...
+[INFO] Total time elapsed: 0.89 s
+[INFO] Calling tumor-only somatic variants from chr5.23_0_1_snv ...
+[INFO] Total time elapsed: 1.05 s
+[INFO] Calling tumor-only somatic variants from chr5.11_0_1_snv ...
+[INFO] Total time elapsed: 1.00 s
+[INFO] Calling tumor-only somatic variants from chr5.16_0_1_snv ...
+[INFO] Total time elapsed: 1.02 s
+[INFO] Calling tumor-only somatic variants from chr5.3_0_1_snv ...
+[INFO] Total time elapsed: 1.13 s
+[INFO] Calling tumor-only somatic variants from chr5.4_0_1_snv ...
+[INFO] Total time elapsed: 1.14 s
+[INFO] Calling tumor-only somatic variants from chr5.0_1_2_snv ...
+[INFO] Total time elapsed: 0.52 s
+[INFO] Calling tumor-only somatic variants from chr5.24_0_1_snv ...
+[INFO] Total time elapsed: 0.76 s
+[INFO] Calling tumor-only somatic variants from chr5.18_0_1_snv ...
+[INFO] Total time elapsed: 0.68 s
+[INFO] Calling tumor-only somatic variants from chr5.12_0_1_snv ...
+[INFO] Total time elapsed: 0.78 s
+[INFO] Calling tumor-only somatic variants from chr5.0_0_2_snv ...
+[INFO] Total time elapsed: 1.07 s
+[INFO] Calling tumor-only somatic variants from chr5.33_0_1_snv ...
+[INFO] Total time elapsed: 0.80 s
+[INFO] Calling tumor-only somatic variants from chr5.20_0_1_snv ...
+[INFO] Total time elapsed: 0.96 s
+[INFO] Calling tumor-only somatic variants from chr5.34_0_1_snv ...
+[INFO] Total time elapsed: 0.79 s
+[INFO] Calling tumor-only somatic variants from chr5.7_1_2_snv ...
+[INFO] Total time elapsed: 0.02 s
+[INFO] Calling tumor-only somatic variants from chr5.27_0_1_snv ...
+[INFO] Total time elapsed: 0.60 s
+[INFO] Calling tumor-only somatic variants from chr5.36_1_2_snv ...
+[INFO] Total time elapsed: 0.08 s
+[INFO] Calling tumor-only somatic variants from chr5.15_0_1_snv ...
+[INFO] Total time elapsed: 0.79 s
+[INFO] Calling tumor-only somatic variants from chr5.17_0_1_snv ...
+[INFO] Total time elapsed: 0.66 s
+[INFO] Calling tumor-only somatic variants from chr5.25_0_1_snv ...
+[INFO] Total time elapsed: 0.72 s
+[INFO] Calling tumor-only somatic variants from chr5.7_0_2_snv ...
+[INFO] Total time elapsed: 1.13 s
+[INFO] Calling tumor-only somatic variants from chr5.5_0_1_snv ...
+[INFO] Total time elapsed: 1.11 s
+[INFO] Calling tumor-only somatic variants from chr5.36_0_2_snv ...
+[INFO] Total time elapsed: 1.12 s
+[INFO] Calling tumor-only somatic variants from chr5.31_0_1_snv ...
+[INFO] Total time elapsed: 0.69 s
+[INFO] Calling tumor-only somatic variants from chr5.28_0_1_snv ...
+[INFO] Total time elapsed: 0.57 s
+[INFO] Calling tumor-only somatic variants from chr5.22_0_1_snv ...
+[INFO] Total time elapsed: 0.61 s
+[INFO] Calling tumor-only somatic variants from chr5.10_1_2_snv ...
+[INFO] Total time elapsed: 0.40 s
+[INFO] Calling tumor-only somatic variants from chr5.8_0_1_snv ...
+[INFO] Total time elapsed: 0.72 s
+[INFO] Calling tumor-only somatic variants from chr5.2_0_1_snv ...
+[INFO] Total time elapsed: 0.92 s
+[INFO] Calling tumor-only somatic variants from chr5.14_0_1_snv ...
+[INFO] Total time elapsed: 0.48 s
+[INFO] Calling tumor-only somatic variants from chr5.6_1_2_snv ...
+[INFO] Total time elapsed: 0.15 s
+[INFO] Calling tumor-only somatic variants from chr5.10_0_2_snv ...
+[INFO] Total time elapsed: 0.93 s
+[INFO] Calling tumor-only somatic variants from chr5.26_0_1_snv ...
+[INFO] Total time elapsed: 0.72 s
+[INFO] Calling tumor-only somatic variants from chr5.1_1_2_snv ...
+[INFO] Total time elapsed: 0.23 s
+[INFO] Calling tumor-only somatic variants from chr5.6_0_2_snv ...
+[INFO] Total time elapsed: 0.99 s
+[INFO] Calling tumor-only somatic variants from chr5.32_0_1_snv ...
+[INFO] Total time elapsed: 0.62 s
+[INFO] Calling tumor-only somatic variants from chr5.21_0_1_snv ...
+[INFO] Total time elapsed: 0.59 s
+[INFO] Calling tumor-only somatic variants from chr5.35_0_1_snv ...
+[INFO] Total time elapsed: 0.79 s
+[INFO] Calling tumor-only somatic variants from chr5.19_0_1_snv ...
+[INFO] Total time elapsed: 0.51 s
+[INFO] Calling tumor-only somatic variants from chr5.13_0_1_snv ...
+[INFO] Total time elapsed: 0.73 s
+[INFO] Calling tumor-only somatic variants from chr5.1_0_2_snv ...
+[INFO] Total time elapsed: 1.00 s
+
+[INFO] Merge SNV VCFs
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py sort_vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --contigs_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS --input_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output --vcf_fn_suffix snv.vcf --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup.vcf
+
+[INFO] Sorting VCFs...
+[INFO] Finished VCF sorting!
+
+[INFO] STEP 3: Non-somatic Tagging for SNV Variants
+[INFO] RUN THE FOLLOWING COMMAND:
+( rm -f /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_nonsomatic_tagging_summary.tsv && parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_3_nonsomatic_tagging_snv.log -j 8 pypy3 /opt/bin/clairs_to.py nonsomatic_tagging --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup.vcf --output_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_nonsomatic_tagging_{1}.vcf --ctg_name {1}  --nonsomatic_summary_aggregate_tsv /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_nonsomatic_tagging_summary.tsv --pypy3 pypy3 --parallel parallel --panel_of_normals /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/gnomad.r2.1.af-ge-0.001.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/dbsnp.b138.non-somatic.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/1000g-pon.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz  --panel_of_normals_require_allele_matching True,True,False,False  :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/3_NONSOMATIC_TAG_SNV.log
+
+[INFO] Processing in chr5...
+[INFO] Processing in chr5: total input pass calls: 190428
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/gnomad.r2.1.af-ge-0.001.sites.vcf.gz PoN: 173048
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/dbsnp.b138.non-somatic.sites.vcf.gz PoN: 174443
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/1000g-pon.sites.vcf.gz PoN: 69618
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz PoN: 178307
+[INFO] Processing in chr5: tagged by all panel of normals: 182461, remained pass calls: 7967
+
+[INFO] Merge SNV Non-somatic Tagging VCFs
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py sort_vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --contigs_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS --input_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output --vcf_fn_prefix snv_nonsomatic_tagging_ --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup_nonsomatic_tagging.vcf
+
+[INFO] Sorting VCFs...
+[INFO] Finished VCF sorting!
+
+[INFO] Non-somatic Tagging Summary (SNV)
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py nonsomatic_tagging --print_sample_nonsomatic_summary_from_tsv /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_nonsomatic_tagging_summary.tsv
+
+[INFO] NonSomaticTaggingSummary: ctg=ALL;total_input_pass_calls=190428;tagged_non_somatic_union=182461;remain_pass_calls=7967;num_pon_files=4;PoN1_hits=173048;PoN1_file=gnomad.r2.1.af-ge-0.001.sites.vcf.gz;PoN2_hits=174443;PoN2_file=dbsnp.b138.non-somatic.sites.vcf.gz;PoN3_hits=69618;PoN3_file=1000g-pon.sites.vcf.gz;PoN4_hits=178307;PoN4_file=CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz
+
+[INFO] STEP 4: Short-read Realignment for SNV Variants
+[INFO] RUN THE FOLLOWING COMMAND:
+( python3 /opt/bin/clairs_to.py realign_variants --bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup_nonsomatic_tagging.vcf --output_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup_realignment.vcf --samtools samtools --python python3 --threads 8 --enable_realignment True ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/4-1_REALIGN_SNV.log && ( pypy3 /opt/bin/clairs_to.py postfilter_variants --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup_realignment.vcf --output_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output --output_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup_filtering.vcf --samtools samtools --pypy3 pypy3 --parallel parallel --threads 8 --enable_postfilter True --disable_read_start_end_filtering False --postfilter_variants_chunk_mode False ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/4-2_POSTFILTER_SNV.log
+
+[INFO] Processing in chr5, total processed positions: 1000
+[INFO] Processing in chr5, total processed positions: 2000
+[INFO] Processing in chr5, total processed positions: 3000
+[INFO] Processing in chr5, total processed positions: 4000
+[INFO] Processing in chr5, total processed positions: 5000
+[INFO] Processing in chr5, total processed positions: 6000
+[INFO] Processing in chr5, total processed positions: 7000
+[INFO] Total input calls: 7967, filtered by realignment: 220
+[INFO] Postfilter variants: 1000 candidates processed
+[INFO] Postfilter variants: 2000 candidates processed
+[INFO] Postfilter variants: 3000 candidates processed
+[INFO] Postfilter variants: 4000 candidates processed
+[INFO] Postfilter variants: 5000 candidates processed
+[INFO] Postfilter variants: 6000 candidates processed
+[INFO] Postfilter variants: 7000 candidates processed
+
+[INFO] STEP 5: SNV VCF Post-processing
+[INFO] RUN THE FOLLOWING COMMAND:
+( pypy3 /opt/bin/clairs_to.py postprocess_vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/snv_pileup_filtering.vcf --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/snv.vcf --platform ilmn --qual 4 --qual_cutoff_phaseable_region 4 --qual_cutoff_unphaseable_region 4 --af 0.05 --sample_name SAMPLE --disable_indel_calling True --cmdline /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CMD ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/5_PV_SNV.log
+
+
+[INFO] Add CNA Germline Tagging to the VCF Output for SNV Calling
+[INFO] RUN THE FOLLOWING COMMAND:
+python3 /opt/bin/clairs_to.py cna_germline_tagging --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --input_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/snv.vcf.gz --allele_counter /opt/bin/src/verdict/allele_counter --cna_resource_dir /opt/micromamba/envs/clairs-to/bin/clairs-to_cna_data/reference_files --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/snv.vcf --output_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/cna_output --parallel parallel --python python3 --contig_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS --threads 8 --platform ilmn 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/6_CGT.log
+
+[W::hts_idx_load3] The index file is older than the data file: /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam.bai
+Reading locis
+Done reading locis
+Multi pos start:
+[WARNING] Tumor purity estimation 0.9 is higher than 0.6, not applying verdict tagging!
+
+[INFO] STEP 6: Indel Pileup Model Calling
+[INFO] Create Tensors for Indel Pileup Affirmative Model
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py concat_files --input_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates --input_prefix INDEL_CANDIDATES_FILE_ --output_fn INDEL_CANDIDATES_FILES  && ( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_6-1_create_tensor_affirmative_indel.log -j 8 pypy3 /opt/bin/clairs_to.py create_tensor_pileup_calling --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --ctg_name {1/.} --min_bq 0 --samtools samtools --candidates_bed_regions {1} --tensor_can_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_affirmative/{1/}  --platform ilmn :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates/INDEL_CANDIDATES_FILES ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/6-1_CPT_Affirmative_INDEL.log
+
+[INFO] chr5  Tensors generated: 1173
+[INFO] chr5  Tensors generated: 1089
+[INFO] chr5  Tensors generated: 1196
+[INFO] chr5  Tensors generated: 1089
+[INFO] chr5  Tensors generated: 1487
+[INFO] chr5  Tensors generated: 1412
+[INFO] chr5  Tensors generated: 1594
+[INFO] chr5  Tensors generated: 993
+[INFO] chr5  Tensors generated: 901
+[INFO] chr5  Tensors generated: 538
+[INFO] chr5  Tensors generated: 1912
+[INFO] chr5  Tensors generated: 1344
+[INFO] chr5  Tensors generated: 1231
+[INFO] chr5  Tensors generated: 940
+[INFO] chr5  Tensors generated: 1744
+[INFO] chr5  Tensors generated: 1146
+[INFO] chr5  Tensors generated: 1228
+[INFO] chr5  Tensors generated: 1185
+[INFO] chr5  Tensors generated: 1253
+[INFO] chr5  Tensors generated: 1859
+[INFO] chr5  Tensors generated: 1573
+[INFO] chr5  Tensors generated: 1111
+[INFO] chr5  Tensors generated: 1034
+[INFO] chr5  Tensors generated: 1094
+[INFO] chr5  Tensors generated: 802
+[INFO] chr5  Tensors generated: 1383
+[INFO] chr5  Tensors generated: 1843
+[INFO] chr5  Tensors generated: 1097
+[INFO] chr5  Tensors generated: 1813
+[INFO] chr5  Tensors generated: 1360
+[INFO] chr5  Tensors generated: 1558
+[INFO] chr5  Tensors generated: 1546
+[INFO] chr5  Tensors generated: 994
+[INFO] chr5  Tensors generated: 1123
+[INFO] chr5  Tensors generated: 1203
+[INFO] chr5  Tensors generated: 1371
+[INFO] chr5  Tensors generated: 1732
+
+[INFO] Create Tensors for Indel Pileup Negational Model
+[INFO] RUN THE FOLLOWING COMMAND:
+ln -sf /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_affirmative/*_indel /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_negational/
+
+
+[INFO] Indel Pileup Model Prediction along with Affirmative & Negational Model
+[INFO] RUN THE FOLLOWING COMMAND:
+( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_6-2_predict_indel.log -j 8 python3 /opt/bin/clairs_to.py predict --tensor_fn_acgt /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_affirmative/{1/}  --tensor_fn_nacgt /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/pileup_tensor_can_negational/{1/}  --predict_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/predict/{1/}  --chkpnt_fn_acgt /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/indel/pileup_affirmative.pkl --chkpnt_fn_nacgt /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn_ssrs/indel/pileup_negational.pkl --use_gpu False --platform ilmn --ctg_name {1/.} --pileup  --disable_indel_calling False  :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates/INDEL_CANDIDATES_FILES ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/6-2_PREDICT_INDEL.log
+
+[INFO] chr5 total processed positions: 1089, time elapsed: 12.2s
+[INFO] chr5 total processed positions: 1089, time elapsed: 12.4s
+[INFO] chr5 total processed positions: 1173, time elapsed: 12.9s
+[INFO] chr5 total processed positions: 1196, time elapsed: 12.6s
+[INFO] chr5 total processed positions: 1412, time elapsed: 13.9s
+[INFO] chr5 total processed positions: 1487, time elapsed: 14.3s
+[INFO] chr5 total processed positions: 1594, time elapsed: 15.1s
+[INFO] chr5 total processed positions: 1912, time elapsed: 16.7s
+[INFO] chr5 total processed positions: 538, time elapsed: 6.2s
+[INFO] chr5 total processed positions: 901, time elapsed: 9.2s
+[INFO] chr5 total processed positions: 993, time elapsed: 9.8s
+[INFO] chr5 total processed positions: 1231, time elapsed: 10.9s
+[INFO] chr5 total processed positions: 1344, time elapsed: 11.5s
+[INFO] chr5 total processed positions: 1228, time elapsed: 9.0s
+[INFO] chr5 total processed positions: 1744, time elapsed: 13.1s
+[INFO] chr5 total processed positions: 1859, time elapsed: 13.3s
+[INFO] chr5 total processed positions: 940, time elapsed: 8.6s
+[INFO] chr5 total processed positions: 1146, time elapsed: 9.5s
+[INFO] chr5 total processed positions: 1185, time elapsed: 9.6s
+[INFO] chr5 total processed positions: 1253, time elapsed: 10.0s
+[INFO] chr5 total processed positions: 1573, time elapsed: 11.9s
+[INFO] chr5 total processed positions: 1111, time elapsed: 8.4s
+[INFO] chr5 total processed positions: 1813, time elapsed: 12.8s
+[INFO] chr5 total processed positions: 1843, time elapsed: 12.8s
+[INFO] chr5 total processed positions: 1097, time elapsed: 8.4s
+[INFO] chr5 total processed positions: 1034, time elapsed: 7.9s
+[INFO] chr5 total processed positions: 1383, time elapsed: 9.5s
+[INFO] chr5 total processed positions: 1094, time elapsed: 8.7s
+[INFO] chr5 total processed positions: 802, time elapsed: 7.6s
+[INFO] chr5 total processed positions: 1558, time elapsed: 11.9s
+[INFO] chr5 total processed positions: 1360, time elapsed: 10.6s
+[INFO] chr5 total processed positions: 1371, time elapsed: 10.6s
+[INFO] chr5 total processed positions: 994, time elapsed: 7.6s
+[INFO] chr5 total processed positions: 1546, time elapsed: 11.7s
+[INFO] chr5 total processed positions: 1203, time elapsed: 8.1s
+[INFO] chr5 total processed positions: 1732, time elapsed: 12.1s
+[INFO] chr5 total processed positions: 1123, time elapsed: 7.4s
+
+[INFO] Indel Pileup Model Calling Variants
+[INFO] RUN THE FOLLOWING COMMAND:
+( parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_6-3_call_variants_indel.log -j 8 python3 /opt/bin/clairs_to.py call_variants --predict_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/predict/{1/}  --call_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/p_{1/}.vcf --platform ilmn --likelihood_matrix_data /opt/micromamba/envs/clairs-to/bin/clairs-to_models/ilmn/indel/likelihood_matrix.txt  --disable_indel_calling False  :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/candidates/INDEL_CANDIDATES_FILES ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/6-3_CALL_VARIANTS_INDEL.log
+
+[INFO] Calling tumor-only somatic variants from chr5.29_0_1_indel ...
+[INFO] Total time elapsed: 0.12 s
+[INFO] Calling tumor-only somatic variants from chr5.30_0_1_indel ...
+[INFO] Total time elapsed: 0.17 s
+[INFO] Calling tumor-only somatic variants from chr5.23_0_1_indel ...
+[INFO] Total time elapsed: 0.18 s
+[INFO] Calling tumor-only somatic variants from chr5.11_0_1_indel ...
+[INFO] Total time elapsed: 0.20 s
+[INFO] Calling tumor-only somatic variants from chr5.24_0_1_indel ...
+[INFO] Total time elapsed: 0.19 s
+[INFO] Calling tumor-only somatic variants from chr5.16_0_1_indel ...
+[INFO] Total time elapsed: 0.22 s
+[INFO] Calling tumor-only somatic variants from chr5.7_0_1_indel ...
+[INFO] Total time elapsed: 0.22 s
+[INFO] Calling tumor-only somatic variants from chr5.0_0_1_indel ...
+[INFO] Total time elapsed: 0.25 s
+[INFO] Calling tumor-only somatic variants from chr5.12_0_1_indel ...
+[INFO] Total time elapsed: 0.09 s
+[INFO] Calling tumor-only somatic variants from chr5.18_0_1_indel ...
+[INFO] Total time elapsed: 0.10 s
+[INFO] Calling tumor-only somatic variants from chr5.9_0_1_indel ...
+[INFO] Total time elapsed: 0.05 s
+[INFO] Calling tumor-only somatic variants from chr5.33_0_1_indel ...
+[INFO] Total time elapsed: 0.12 s
+[INFO] Calling tumor-only somatic variants from chr5.20_0_1_indel ...
+[INFO] Total time elapsed: 0.15 s
+[INFO] Calling tumor-only somatic variants from chr5.34_0_1_indel ...
+[INFO] Total time elapsed: 0.14 s
+[INFO] Calling tumor-only somatic variants from chr5.4_0_1_indel ...
+[INFO] Total time elapsed: 0.19 s
+[INFO] Calling tumor-only somatic variants from chr5.3_0_1_indel ...
+[INFO] Total time elapsed: 0.19 s
+[INFO] Calling tumor-only somatic variants from chr5.27_0_1_indel ...
+[INFO] Total time elapsed: 0.08 s
+[INFO] Calling tumor-only somatic variants from chr5.25_0_1_indel ...
+[INFO] Total time elapsed: 0.11 s
+[INFO] Calling tumor-only somatic variants from chr5.15_0_1_indel ...
+[INFO] Total time elapsed: 0.10 s
+[INFO] Calling tumor-only somatic variants from chr5.17_0_1_indel ...
+[INFO] Total time elapsed: 0.13 s
+[INFO] Calling tumor-only somatic variants from chr5.36_0_1_indel ...
+[INFO] Total time elapsed: 0.15 s
+[INFO] Calling tumor-only somatic variants from chr5.31_0_1_indel ...
+[INFO] Total time elapsed: 0.11 s
+[INFO] Calling tumor-only somatic variants from chr5.1_0_1_indel ...
+[INFO] Total time elapsed: 0.16 s
+[INFO] Calling tumor-only somatic variants from chr5.6_0_1_indel ...
+[INFO] Total time elapsed: 0.18 s
+[INFO] Calling tumor-only somatic variants from chr5.10_0_1_indel ...
+[INFO] Total time elapsed: 0.10 s
+[INFO] Calling tumor-only somatic variants from chr5.22_0_1_indel ...
+[INFO] Total time elapsed: 0.10 s
+[INFO] Calling tumor-only somatic variants from chr5.28_0_1_indel ...
+[INFO] Total time elapsed: 0.12 s
+[INFO] Calling tumor-only somatic variants from chr5.26_0_1_indel ...
+[INFO] Total time elapsed: 0.10 s
+[INFO] Calling tumor-only somatic variants from chr5.14_0_1_indel ...
+[INFO] Total time elapsed: 0.07 s
+[INFO] Calling tumor-only somatic variants from chr5.2_0_1_indel ...
+[INFO] Total time elapsed: 0.15 s
+[INFO] Calling tumor-only somatic variants from chr5.8_0_1_indel ...
+[INFO] Total time elapsed: 0.13 s
+[INFO] Calling tumor-only somatic variants from chr5.35_0_1_indel ...
+[INFO] Total time elapsed: 0.13 s
+[INFO] Calling tumor-only somatic variants from chr5.32_0_1_indel ...
+[INFO] Total time elapsed: 0.13 s
+[INFO] Calling tumor-only somatic variants from chr5.19_0_1_indel ...
+[INFO] Total time elapsed: 0.07 s
+[INFO] Calling tumor-only somatic variants from chr5.13_0_1_indel ...
+[INFO] Total time elapsed: 0.08 s
+[INFO] Calling tumor-only somatic variants from chr5.21_0_1_indel ...
+[INFO] Total time elapsed: 0.08 s
+[INFO] Calling tumor-only somatic variants from chr5.5_0_1_indel ...
+[INFO] Total time elapsed: 0.12 s
+
+[INFO] Merge Indel VCFs
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py sort_vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --contigs_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS --input_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output --vcf_fn_suffix indel.vcf --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup.vcf
+
+[INFO] Sorting VCFs...
+[INFO] Finished VCF sorting!
+
+[INFO] STEP 7: Non-somatic Tagging for Indel Variants
+[INFO] RUN THE FOLLOWING COMMAND:
+( rm -f /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_nonsomatic_tagging_summary.tsv && parallel --joblog /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/parallel_7_nonsomatic_tagging_indel.log -j 8 pypy3 /opt/bin/clairs_to.py nonsomatic_tagging --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup.vcf --output_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_nonsomatic_tagging_{1}.vcf --ctg_name {1}  --nonsomatic_summary_aggregate_tsv /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_nonsomatic_tagging_summary.tsv --pypy3 pypy3 --parallel parallel --panel_of_normals /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/gnomad.r2.1.af-ge-0.001.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/dbsnp.b138.non-somatic.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/1000g-pon.sites.vcf.gz,/opt/micromamba/envs/clairs-to/bin/clairs-to_databases/CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz  --panel_of_normals_require_allele_matching True,True,False,False  :::: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/7_NONSOMATIC_TAG_INDEL.log
+
+[INFO] Processing in chr5...
+[INFO] Processing in chr5: total input pass calls: 27038
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/gnomad.r2.1.af-ge-0.001.sites.vcf.gz PoN: 15679
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/dbsnp.b138.non-somatic.sites.vcf.gz PoN: 24998
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/1000g-pon.sites.vcf.gz PoN: 6251
+[INFO] Processing in chr5: tagged by /opt/micromamba/envs/clairs-to/bin/clairs-to_databases/CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz PoN: 26557
+[INFO] Processing in chr5: tagged by all panel of normals: 26758, remained pass calls: 280
+
+[INFO] Merge Indel Non-somatic Tagging VCFs
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py sort_vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --contigs_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS --input_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output --vcf_fn_prefix indel_nonsomatic_tagging_ --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup_nonsomatic_tagging.vcf
+
+[INFO] Sorting VCFs...
+[INFO] Finished VCF sorting!
+
+[INFO] Non-somatic Tagging Summary (Indel)
+[INFO] RUN THE FOLLOWING COMMAND:
+pypy3 /opt/bin/clairs_to.py nonsomatic_tagging --print_sample_nonsomatic_summary_from_tsv /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_nonsomatic_tagging_summary.tsv
+
+[INFO] NonSomaticTaggingSummary: ctg=ALL;total_input_pass_calls=27038;tagged_non_somatic_union=26758;remain_pass_calls=280;num_pon_files=4;PoN1_hits=15679;PoN1_file=gnomad.r2.1.af-ge-0.001.sites.vcf.gz;PoN2_hits=24998;PoN2_file=dbsnp.b138.non-somatic.sites.vcf.gz;PoN3_hits=6251;PoN3_file=1000g-pon.sites.vcf.gz;PoN4_hits=26557;PoN4_file=CoLoRSdb.GRCh38.v1.1.0.deepvariant.glnexus.af-ge-0.001.vcf.gz
+
+[INFO] STEP 8: Short-read Realignment for Indel Variants
+[INFO] RUN THE FOLLOWING COMMAND:
+( python3 /opt/bin/clairs_to.py realign_variants --bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup_nonsomatic_tagging.vcf --output_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup_realignment.vcf --samtools samtools --python python3 --threads 8 --is_indel  --enable_realignment True ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/8-1_REALIGN_INDEL.log && ( pypy3 /opt/bin/clairs_to.py postfilter_variants --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup_realignment.vcf --output_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output --output_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup_filtering.vcf --samtools samtools --pypy3 pypy3 --parallel parallel --threads 8 --is_indel  --enable_postfilter True --disable_read_start_end_filtering False --postfilter_variants_chunk_mode False ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/8-2_POSTFILTER_INDEL.log
+
+[INFO] Total input calls: 280, filtered by realignment: 7
+
+[INFO] STEP 9: Indel VCF Post-processing
+[INFO] RUN THE FOLLOWING COMMAND:
+( pypy3 /opt/bin/clairs_to.py postprocess_vcf --ref_fn /home/s2889856/diss-code/data/bams/GRCh38_no_alt_analysis_set.fasta --pileup_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/vcf_output/indel_pileup_filtering.vcf --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/indel.vcf --platform ilmn --qual 2 --qual_cutoff_phaseable_region 2 --qual_cutoff_unphaseable_region 2 --af 0.05 --sample_name SAMPLE --disable_indel_calling False --indel_calling  --cmdline /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CMD ) 2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/9_PV_INDEL.log
+
+
+[INFO] Add CNA Germline Tagging to the VCF Output for Indel Calling
+[INFO] RUN THE FOLLOWING COMMAND:
+python3 /opt/bin/clairs_to.py cna_germline_tagging --tumor_bam_fn /home/s2889856/diss-code/data/bams/FFG_IL_T_6h.bwa.dedup.bam --input_vcf_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/indel.vcf.gz --allele_counter /opt/bin/src/verdict/allele_counter --cna_resource_dir /opt/micromamba/envs/clairs-to/bin/clairs-to_cna_data/reference_files --output_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/indel.vcf --output_dir /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/cna_output --parallel parallel --python python3 --contig_fn /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp/CONTIGS --threads 8 --platform ilmn --is_indel  2>&1 | tee /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/logs/10_CGT_INDEL.log
+
+[WARNING] Tumor purity estimation 0.9 is higher than 0.6, not applying verdict tagging!
+
+[INFO] Removing intermediate files in /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/tmp ...
+[INFO] Total time elapsed: 45m57.00s
+
+[INFO] Finish calling, SNV output VCF file: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/snv.vcf.gz
+
+[INFO] Finish calling, Indel output VCF file: /home/s2889856/diss-code/experiments/clairs-to/baseline/output/chr5/indel.vcf.gz
+
+Thu May 28 08:17:29 AM BST 2026
+chr5 done
