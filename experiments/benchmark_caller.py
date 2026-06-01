@@ -119,30 +119,23 @@ class CallerBenchmarker(ABC):
                 f.write("--threads ${SLURM_CPUS_PER_TASK} \\\n")
                 f.write("-o ${PREDICTED_VCF}\n")
                 f.write("\n")
-                for restrict_region, restrict_chromosome in (
-                    (False, False),
-                    (False, True),
-                    (True, False),
-                    (True, True),
-                ):
+                for restrict_chromosome in (False, True):
                     f.write("date\n")
-                    region_label = ["all", "highconf"][restrict_region]
                     chromosome_label = ["all", "chr1"][restrict_chromosome]
                     f.write(
-                        f'echo "Running som.py {region_label}, {chromosome_label}"\n'
+                        f'echo "Running som.py {chromosome_label}"\n'
                     )
                     f.write("apptainer run --env HGREF=${REFERENCE} \\\n")
                     f.write("${HAPPY_BIN} /opt/hap.py/bin/som.py \\\n")
                     f.write("${TRUTH_VCF} \\\n")
                     f.write("${PREDICTED_VCF} \\\n")
-                    if restrict_region:
-                        f.write("--restrict-regions ${RESTRICTION_BED} \\\n")
+                    f.write("--restrict-regions ${RESTRICTION_BED} \\\n")
                     if restrict_chromosome:
                         f.write("--location chr1 \\\n")
                     f.write("--normalize-all \\\n")
                     f.write("--feature-table generic \\\n")
                     f.write(
-                        f"-o output/sompy_{i}_{region_label}_{chromosome_label}.out\n"
+                        f"-o output/sompy_part{i}_{chromosome_label}.out\n"
                     )
                     f.write("\n")
                 f.write("date\n")
