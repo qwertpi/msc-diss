@@ -565,8 +565,11 @@ def post_processing(
     n_batches = 0
     while True:
         try:
-            # If no records found in 5 minutes, then break.
-            item = output_queue.get(timeout=300)
+            #DEL
+            # # If no records found in 5 minutes, then break.
+            # item = output_queue.get(timeout=300)
+            #ADD
+            item = output_queue.get(timeout=None)
             if item is None:
                 break
             (
@@ -1043,15 +1046,23 @@ def call_variants(
             #ADD
             base_class_probs = np.mean(keras_model(base_sample), axis=0)
             #ADD
-            # Fits into 16GB RAM
-            SHAP_BATCH_SIZE = 16
+            SHAP_BATCH_SIZE = 4
+            #ADD
             for j in np.arange(0, 1024, SHAP_BATCH_SIZE):
+                #ADD
+                variant_info = np.empty((SHAP_BATCH_SIZE, 4), dtype=object)
+                #ADD
+                for k, variant_pb in enumerate(variants[j:j+SHAP_BATCH_SIZE]):
+                    #ADD
+                    variant = variants_pb2.Variant.FromString(variant_pb)
+                    #ADD
+                    variant_info[k] = (variant.reference_name, variant.start, variant.end, np.array(variant.alternate_bases))
                 #ADD
                 logging.info("Explaining")
                 #ADD
                 explanation = explainer(batch_np[j:j+SHAP_BATCH_SIZE])
                 #ADD
-                logging.info("Saving")
+                logging.info("Saving explanation")
                 #ADD
                 # Only explain the highest confidence class
                 predicted_classes = np.argmax(predictions[j:j+SHAP_BATCH_SIZE], axis=-1)
@@ -1060,7 +1071,9 @@ def call_variants(
                     f"shap_batch{i}_subbatch{j//SHAP_BATCH_SIZE}.npz",
                     values=explanation.values[np.arange(SHAP_BATCH_SIZE), ..., predicted_classes],
                     base_values=base_class_probs[predicted_classes],
-                    data=explanation.data[np.arange(SHAP_BATCH_SIZE), ..., predicted_classes],
+                    data=batch_np[j:j+SHAP_BATCH_SIZE],
+                    predictions=predicted_classes,
+                    variant_info=variant_info
                 )
                 #ADD
                 logging.info(f"Done {i}, {j}")
