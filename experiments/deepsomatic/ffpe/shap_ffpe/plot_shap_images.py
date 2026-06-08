@@ -3,7 +3,7 @@ import numpy as np
 import pysam
 import shap
 
-
+FEATURE_NAMES = ["read_base", "base_quality", "mapping_quality", "strand", "read_supports_variant", "base_differs_from_ref", "insert_size", "population_allele_frequency"]
 GROUNDTRUTH_VCF = "/home/s2889856/diss-code/data/groundtruth_vcfs/seqc2/high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz"
 vcf = pysam.VariantFile(GROUNDTRUTH_VCF)
 
@@ -28,6 +28,7 @@ for i in range(3):
     for j in range(8):
         shap.plots.image(explanation[..., j:j+1], labels=predicted_labels, true_labels=true_labels, show=False)
         fig = plt.gcf()
+        fig.suptitle(FEATURE_NAMES[j])
         fig.savefig(f"shap_batch{i}_feat{j}.png", dpi=300, bbox_inches="tight")
         plt.close(fig)
 vcf.close()
