@@ -64,11 +64,13 @@ from third_party.nucleus.util import variantcall_utils
 from third_party.nucleus.util import vis
 
 #ADD
+import pickle
+#ADD
+import pysam
+#ADD
 import sys
 #ADD
 sys.path.append("/home/s2889856/diss-code/.venv/lib/python3.10/site-packages")
-#ADD
-import pickle
 #ADD
 import shap
 
@@ -996,6 +998,18 @@ def call_variants(
     #ADD
     keras_model = build_keras_model()
 
+    #ADD
+    GROUNDTRUTH_VCF = "/home/s2889856/diss-code/data/groundtruth_vcfs/seqc2/high-confidence_sINDEL_sSNV_in_HC_regions_v1.2.1.merged.vcf.gz"
+    #ADD
+    vcf = pysam.VariantFile(GROUNDTRUTH_VCF)
+    #ADD
+    def is_in_vcf(chrom, start, end, alts):
+        # Iterate through all entries in VCF that occur at *any* position *inside* this range
+        for match in vcf.fetch(contig=chrom, start=start, end=end):
+            if match.start == start and match.end == end and any((alt in match.alts for alt in alts)):
+                return True
+        return False
+
     for distributed_inputs in dist_dataset:
         (
                 predictions_per_replica,
@@ -1048,35 +1062,41 @@ def call_variants(
             #ADD
             SHAP_BATCH_SIZE = 4
             #ADD
+            shap_batch_counter = 0
+            #ADD
             for j in np.arange(0, 1024, SHAP_BATCH_SIZE):
                 #ADD
-                variant_info = np.empty((SHAP_BATCH_SIZE, 4), dtype=object)
+                true_labels = np.empty((SHAP_BATCH_SIZE,), dtype=bool)
                 #ADD
                 for k, variant_pb in enumerate(variants[j:j+SHAP_BATCH_SIZE]):
                     #ADD
                     variant = variants_pb2.Variant.FromString(variant_pb)
                     #ADD
-                    variant_info[k] = (variant.reference_name, variant.start, variant.end, np.array(variant.alternate_bases))
+                    true_labels[k] = is_in_vcf(variant.reference_name, variant.start, variant.end, variant.alternate_bases)
                 #ADD
-                logging.info("Explaining")
+                predicted_labels = np.argmax(predictions[j:j+SHAP_BATCH_SIZE], axis=-1)
                 #ADD
-                explanation = explainer(batch_np[j:j+SHAP_BATCH_SIZE])
-                #ADD
-                logging.info("Saving explanation")
-                #ADD
-                # Only explain the highest confidence class
-                predicted_classes = np.argmax(predictions[j:j+SHAP_BATCH_SIZE], axis=-1)
-                #ADD
-                np.savez_compressed(
-                    f"shap_batch{i}_subbatch{j//SHAP_BATCH_SIZE}.npz",
-                    values=explanation.values[np.arange(SHAP_BATCH_SIZE), ..., predicted_classes],
-                    base_values=base_class_probs[predicted_classes],
-                    data=batch_np[j:j+SHAP_BATCH_SIZE],
-                    predictions=predicted_classes,
-                    variant_info=variant_info
-                )
-                #ADD
-                logging.info(f"Done {i}, {j}")
+                if any(tl != 0 or pl not in (0, 1) for tl, pl in zip(true_labels, predicted_labels)):
+                    #ADD
+                    logging.info("Explaining")
+                    #ADD
+                    explanation = explainer(batch_np[j:j+SHAP_BATCH_SIZE])
+                    #ADD
+                    # Only explain the highest confidence class
+                    predicted_labels = np.argmax(predictions[j:j+SHAP_BATCH_SIZE], axis=-1)
+                    #ADD
+                    np.savez_compressed(
+                        f"shap_batch{i}_subbatch{shap_batch_counter}.npz",
+                        values=explanation.values[np.arange(SHAP_BATCH_SIZE), ..., predicted_labels],
+                        base_values=base_class_probs[predicted_labels],
+                        data=batch_np[j:j+SHAP_BATCH_SIZE],
+                        predicted_labels=predicted_labels,
+                        true_labels=true_labels
+                    )
+                    #ADD
+                    logging.info(f"Saved explanation {i}, {shap_batch_counter}")
+                    #ADD
+                    shap_batch_counter += 1
 
             layer_outputs = {}
             if include_debug_info and activation_layers:
