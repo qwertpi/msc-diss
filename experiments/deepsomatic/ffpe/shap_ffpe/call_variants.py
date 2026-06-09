@@ -1052,51 +1052,79 @@ def call_variants(
             #ADD
             batch_np = images_in_batch.numpy()
             #ADD
-            # 1024 = images_in_batch batch size
-            # 1024/16 = 64 samples at evenly spaced indices
-            base_sample = batch_np[np.arange(0, 1024, 16)]
+            # Background of 64 samples at evenly spaced indices
+            base_sample = batch_np[np.linspace(0, len(batch_np), num=64, endpoint=False, dtype=int)]
             #ADD
             explainer = shap.GradientExplainer((keras_model.input, keras_model.output), base_sample)
             #ADD
             base_class_probs = np.mean(keras_model(base_sample), axis=0)
+
             #ADD
-            SHAP_BATCH_SIZE = 4
+            shap_batches_counter = 0
             #ADD
-            shap_batch_counter = 0
+            SHAP_BATCH_SIZE = 2
             #ADD
-            for j in np.arange(0, 1024, SHAP_BATCH_SIZE):
+            p = 0
+            #ADD
+            shap_batch_idxs = np.empty(SHAP_BATCH_SIZE, dtype=int)
+            #ADD
+            true_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
+            #ADD
+            predicted_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
+            #ADD
+            predicted_variants = np.empty(SHAP_BATCH_SIZE, dtype=object)
+            #ADD
+            for idx, variant_pb in enumerate(variants):
                 #ADD
-                true_labels = np.empty((SHAP_BATCH_SIZE,), dtype=bool)
+                variant = variants_pb2.Variant.FromString(variant_pb)
                 #ADD
-                for k, variant_pb in enumerate(variants[j:j+SHAP_BATCH_SIZE]):
+                true_label = is_in_vcf(variant.reference_name, variant.start, variant.end, variant.alternate_bases)
+                #ADD
+                predicted_label = np.argmax(predictions[idx])
+                #ADD
+                if true_label == 1 or predicted_label == 2:
                     #ADD
-                    variant = variants_pb2.Variant.FromString(variant_pb)
+                    shap_batch_idxs[p] = idx
                     #ADD
-                    true_labels[k] = is_in_vcf(variant.reference_name, variant.start, variant.end, variant.alternate_bases)
+                    true_labels[p] = true_label
+                    #ADD
+                    predicted_labels[p] = predicted_label
+                    #ADD
+                    predicted_variants[p] = variant_utils.format_alleles(variant)
+                    #ADD
+                    p += 1
+
                 #ADD
-                predicted_labels = np.argmax(predictions[j:j+SHAP_BATCH_SIZE], axis=-1)
-                #ADD
-                if any(tl != 0 or pl not in (0, 1) for tl, pl in zip(true_labels, predicted_labels)):
+                if p == SHAP_BATCH_SIZE:
                     #ADD
                     logging.info("Explaining")
+                    batch_images = batch_np[shap_batch_idxs]
                     #ADD
-                    explanation = explainer(batch_np[j:j+SHAP_BATCH_SIZE])
-                    #ADD
-                    # Only explain the highest confidence class
-                    predicted_labels = np.argmax(predictions[j:j+SHAP_BATCH_SIZE], axis=-1)
+                    explanation = explainer(batch_images)
                     #ADD
                     np.savez_compressed(
-                        f"shap_batch{i}_subbatch{shap_batch_counter}.npz",
-                        values=explanation.values[np.arange(SHAP_BATCH_SIZE), ..., predicted_labels],
-                        base_values=base_class_probs[predicted_labels],
-                        data=batch_np[j:j+SHAP_BATCH_SIZE],
+                        f"shap_batch{i}_subbatch{shap_batches_counter}.npz",
+                        values=explanation.values,
+                        base_values=base_class_probs,
+                        data=batch_images,
                         predicted_labels=predicted_labels,
+                        predicted_variants=predicted_variants.astype(str),
                         true_labels=true_labels
                     )
                     #ADD
-                    logging.info(f"Saved explanation {i}, {shap_batch_counter}")
+                    logging.info(f"Saved explanation {i}, {shap_batches_counter}")
                     #ADD
-                    shap_batch_counter += 1
+                    shap_batches_counter += 1
+                    #ADD
+                    p = 0
+                    #ADD
+                    shap_batch_idxs = np.empty(SHAP_BATCH_SIZE, dtype=int)
+                    #ADD
+                    true_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
+                    #ADD
+                    predicted_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
+                    #ADD
+                    predicted_variants = np.empty(SHAP_BATCH_SIZE, dtype=object)
 
             layer_outputs = {}
             if include_debug_info and activation_layers:
