@@ -1006,7 +1006,7 @@ def call_variants(
     def is_in_vcf(chrom, start, end, alts):
         # Iterate through all entries in VCF that occur at *any* position *inside* this range
         for match in vcf.fetch(contig=chrom, start=start, end=end):
-            if match.start == start and match.end == end and any((alt in match.alts for alt in alts)):
+            if match.start == start and match.stop == end and any((alt in match.alts for alt in alts)):
                 return True
         return False
 
@@ -1062,17 +1062,15 @@ def call_variants(
             #ADD
             shap_batches_counter = 0
             #ADD
-            SHAP_BATCH_SIZE = 2
+            SHAP_BATCH_SIZE = 64
             #ADD
-            p = 0
+            shap_batch_idxs = []
             #ADD
-            shap_batch_idxs = np.empty(SHAP_BATCH_SIZE, dtype=int)
+            true_labels = []
             #ADD
-            true_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
+            predicted_labels = []
             #ADD
-            predicted_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
-            #ADD
-            predicted_variants = np.empty(SHAP_BATCH_SIZE, dtype=object)
+            predicted_variants = []
             #ADD
             for idx, variant_pb in enumerate(variants):
                 #ADD
@@ -1084,47 +1082,63 @@ def call_variants(
                 #ADD
                 if true_label == 1 or predicted_label == 2:
                     #ADD
-                    shap_batch_idxs[p] = idx
+                    shap_batch_idxs.append(idx)
                     #ADD
-                    true_labels[p] = true_label
+                    true_labels.append(true_label)
                     #ADD
-                    predicted_labels[p] = predicted_label
+                    predicted_labels.append(predicted_label)
                     #ADD
-                    predicted_variants[p] = variant_utils.format_alleles(variant)
-                    #ADD
-                    p += 1
+                    predicted_variants.append(variant_utils.format_alleles(variant))
 
                 #ADD
-                if p == SHAP_BATCH_SIZE:
+                if len(shap_batch_idxs) == SHAP_BATCH_SIZE:
                     #ADD
-                    logging.info("Explaining")
+                    logging.info(f"Explaining {len(shap_batch_idxs)} samples")
+                    #ADD
                     batch_images = batch_np[shap_batch_idxs]
                     #ADD
                     explanation = explainer(batch_images)
                     #ADD
-                    np.savez_compressed(
-                        f"shap_batch{i}_subbatch{shap_batches_counter}.npz",
+                    np.savez(
+                        f"shap_batch{batch_no}_subbatch{shap_batches_counter}.npz",
                         values=explanation.values,
                         base_values=base_class_probs,
                         data=batch_images,
                         predicted_labels=predicted_labels,
-                        predicted_variants=predicted_variants.astype(str),
+                        predicted_variants=predicted_variants,
                         true_labels=true_labels
                     )
                     #ADD
-                    logging.info(f"Saved explanation {i}, {shap_batches_counter}")
+                    logging.info(f"Saved explanation {batch_no}, {shap_batches_counter}")
                     #ADD
                     shap_batches_counter += 1
                     #ADD
-                    p = 0
+                    shap_batch_idxs = []
                     #ADD
-                    shap_batch_idxs = np.empty(SHAP_BATCH_SIZE, dtype=int)
+                    true_labels = []
                     #ADD
-                    true_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
+                    predicted_labels = []
                     #ADD
-                    predicted_labels = np.empty(SHAP_BATCH_SIZE, dtype=int)
-                    #ADD
-                    predicted_variants = np.empty(SHAP_BATCH_SIZE, dtype=object)
+                    predicted_variants = []
+
+            #ADD
+            logging.info(f"Explaining {len(shap_batch_idxs)} samples")
+            #ADD
+            batch_images = batch_np[shap_batch_idxs]
+            #ADD
+            explanation = explainer(batch_images)
+            #ADD
+            np.savez_compressed(
+                f"shap_batch{batch_no}_subbatch{shap_batches_counter}.npz",
+                values=explanation.values,
+                base_values=base_class_probs,
+                data=batch_images,
+                predicted_labels=predicted_labels,
+                predicted_variants=predicted_variants,
+                true_labels=true_labels
+            )
+            #ADD
+            logging.info(f"Saved explanation {batch_no}, {shap_batches_counter}")
 
             layer_outputs = {}
             if include_debug_info and activation_layers:
@@ -1165,11 +1179,6 @@ def call_variants(
                     n_batches,
                     (100 * duration) / n_examples if n_examples > 0 else 0.0,
             )
-
-            #ADD
-            logging.info("Quitting")
-            #ADD
-            return None
 
             next(writer_queues_iterator).put((
                     predictions,
@@ -1249,3 +1258,4 @@ if __name__ == '__main__':
     ])
     logging.use_python_logging()
     app.run(main)
+
