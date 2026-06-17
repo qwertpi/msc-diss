@@ -1,0 +1,188 @@
+@@ -28,6 +28,8 @@
+ # POSSIBILITY OF SUCH DAMAGE.
+ """Calling variants with a trained DeepVariant TF2/Keras model."""
+ 
++VENV_PATH="/home/s2889856/diss-code/.venv/lib/python3.10/site-packages"
++
+ import copy
+ import itertools
+ import json
+@@ -63,6 +65,13 @@
+ from third_party.nucleus.util import variantcall_utils
+ from third_party.nucleus.util import vis
+ 
++import pysam
++
++import sys
++sys.path.append(VENV_PATH)
++import pyranges as pr
++import shap
++
+ 
+ _ALLOW_EXECUTION_HARDWARE = [
+     'auto',  # Default, no validation.
+@@ -223,6 +232,23 @@
+     ' small region.',
+ )
+ 
++_GROUNDTRUTH_VCF = flags.DEFINE_string(
++  "truth_vcf",
++  None,
++  (
++    "Ground truth VCF for screening out false negatives."
++    "Only needed when running in explain mode"
++  ),
++)
++_GROUNDTRUTH_BED = flags.DEFINE_string(
++  "truth_bed",
++  None,
++  (
++    "Ground truth BED for screening out low confidence regions."
++    "Only needed when running in explain mode"
++  ),
++)
++
+ 
+ class ExecutionHardwareError(Exception):
+   pass
+@@ -557,8 +583,7 @@
+   n_batches = 0
+   while True:
+     try:
+-      # If no records found in 5 minutes, then break.
+-      item = output_queue.get(timeout=300)
++      item = output_queue.get(timeout=None)
+       if item is None:
+         break
+       (
+@@ -957,6 +982,52 @@
+   n_batches = 0
+   start_time = time.time()
+ 
++  if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value:
++    logging.info("Running in explain mode")
++    vcf = pysam.VariantFile(_GROUNDTRUTH_VCF.value)
++
++    def is_in_vcf(chrom, start, end, alts):
++      # Iterate through all entries in VCF that occur at *any* position *inside* this range
++      for match in vcf.fetch(contig=chrom, start=start, end=end):
++        if (
++          match.start == start
++          and match.stop == end
++          and any((alt in match.alts for alt in alts))
++        ):
++          return True
++      return False
++
++    # ADD
++    bed = pr.read_bed(_GROUNDTRUTH_BED.value)
++
++    # ADD
++    def is_in_bed(chrom, start, end):
++      candidate_region = pr.from_dict(
++        {"Chromosome": chrom, "Start": [start], "End": [end]}
++      )
++      rsp = candidate_region.set_intersect(bed)
++      if len(rsp) != 1:
++        return False
++      rsp_dict = rsp.values()[0].loc[0]
++      return rsp_dict["Start"] >= start and rsp_dict["End"] <= end
++
++    class TensorFlowToKeras(tf.keras.layers.Layer):
++      def __init__(self, tf_graph):
++        super().__init__()
++        self.tf_graph = tf_graph
++        self._trainable_weights.extend(tf_graph.variables)
++
++      def call(self, inputs):
++        return self.tf_graph(inputs)["classification"]
++
++    keras_input = tf.keras.Input(shape=(100, 221, 8))
++    keras_output = TensorFlowToKeras(model.signatures["serving_default"])(
++      keras_input
++    )
++    keras_model = tf.keras.Model(inputs=keras_input, outputs=keras_output)
++  else:
++    logging.info("Not running in explain mode")
++
+   for distributed_inputs in dist_dataset:
+     (
+         predictions_per_replica,
+@@ -997,6 +1068,77 @@
+           else None
+       )
+ 
++      shap_batches_counter = 0
++      SHAP_BATCH_SIZE = 64
++      shap_batch_idxs = []
++      true_labels = []
++      predicted_labels = []
++      predicted_variants = []
++      variant_starts = []
++      variant_ends = []
++
++      def explain():
++        logging.info(f"Explaining {len(shap_batch_idxs)} samples")
++        batch_images = batch_np[shap_batch_idxs]
++        explanation = explainer(batch_images)
++        np.savez(
++          f"shap_batch{batch_no}_subbatch{shap_batches_counter}.npz",
++          values=explanation.values,
++          base_values=base_class_probs,
++          data=batch_images,
++          predicted_labels=predicted_labels,
++          predicted_variants=predicted_variants,
++          true_labels=true_labels,
++          variant_starts=variant_starts,
++          variant_ends=variant_ends,
++        )
++        logging.info(f"Saved explanation {batch_no}, {shap_batches_counter}")
++
++      if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value:
++        batch_np = images_in_batch.numpy()
++        # Background of 64 samples at evenly spaced indices
++        base_sample = batch_np[
++            np.linspace(0, len(batch_np), num=64, endpoint=False, dtype=int)
++        ]
++        explainer = shap.GradientExplainer(
++          (keras_model.input, keras_model.output), base_sample
++        )
++        base_class_probs = np.mean(keras_model(base_sample), axis=0)
++        for idx, variant_pb in enumerate(variants):
++          variant = variants_pb2.Variant.FromString(variant_pb)
++          if not is_in_bed(
++            variant.reference_name, variant.start, variant.end
++          ):
++            continue
++          true_label = is_in_vcf(
++            variant.reference_name,
++            variant.start,
++            variant.end,
++            variant.alternate_bases,
++          )
++          predicted_label = np.argmax(predictions[idx])
++          if true_label == 1 or predicted_label == 2:
++            if np.random.choice([False, True]):
++              shap_batch_idxs.append(idx)
++              true_labels.append(true_label)
++              predicted_labels.append(predicted_label)
++              predicted_variants.append(
++                variant_utils.format_alleles(variant)
++              )
++              variant_starts.append(variant.start)
++              variant_ends.append(variant.end)
++
++          if len(shap_batch_idxs) == SHAP_BATCH_SIZE:
++            explain()
++            shap_batches_counter += 1
++            shap_batch_idxs = []
++            true_labels = []
++            predicted_labels = []
++            predicted_variants = []
++
++      if len(shap_batch_idxs) != 0:
++        explain()
++
+       layer_outputs = {}
+       if include_debug_info and activation_layers:
+         if not use_saved_model:

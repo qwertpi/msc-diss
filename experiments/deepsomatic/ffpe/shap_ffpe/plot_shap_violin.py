@@ -1,5 +1,4 @@
 from pathlib import Path
-import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,7 +23,6 @@ def plot(data_paths, output_name, title_name):
     data = []
 
     for data_path in data_paths:
-        print(f"Loading {type(data_path)} {data_path}")
         npz = np.load(data_path)
         flattened_values = npz["values"].reshape(
             (
@@ -38,12 +36,7 @@ def plot(data_paths, output_name, title_name):
         flattened_data = npz["data"].reshape(
             (npz["data"].shape[0], -1, npz["data"].shape[-1])
         )
-        data.append(
-            np.sum(
-                flattened_data,
-                axis=1,
-            )
-        )
+        data.append(np.sum(flattened_data, axis=1))
 
     explanation = shap.Explanation(
         values=np.concatenate(values),
@@ -58,25 +51,23 @@ def plot(data_paths, output_name, title_name):
             f"Explaining prediction of {PREDICTION_TO_STRING[j]} in {title_name}"
         )
         fig.savefig(
-            f"shap_violin_{output_name}_output{j}.png", dpi=300, bbox_inches="tight"
+            f"plots/shap_violin_{output_name}_output{j}.png", dpi=300, bbox_inches="tight"
         )
         plt.close(fig)
     print("Plotted")
 
 
-plot(
-    Path.cwd().glob("shap_merged_true_positives_batch*.npz"),
-    "true_positives",
-    "True Positives",
-)
-plot(
-    Path.cwd().glob("shap_merged_false_positives_batch*.npz"),
-    "false_positives",
-    "False Positives",
-)
-plot(
-    Path.cwd().glob("shap_merged_false_negatives_batch*.npz"),
-    "false_negatives",
-    "False Negatives",
-)
+# Set comprehension for de-duplication
+cohorts = {
+    p.name.split("_batch", maxsplit=1)[0].split("shap_merged_", maxsplit=1)[1]
+    for p in Path.cwd().glob("shap_merged_*.npz")
+}
+
+for cohort in cohorts:
+    plot(
+        Path.cwd().glob(f"shap_merged_{cohort}_batch*.npz"),
+        cohort,
+        cohort.replace("_", " ").title().replace("Snv", "SNV"),
+    )
+
 print("Done")
