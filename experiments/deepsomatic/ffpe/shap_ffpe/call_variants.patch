@@ -1,27 +1,20 @@
-@@ -28,6 +28,8 @@
- # POSSIBILITY OF SUCH DAMAGE.
- """Calling variants with a trained DeepVariant TF2/Keras model."""
- 
-+VENV_PATH="/home/s2889856/diss-code/.venv/lib/python3.10/site-packages"
-+
- import copy
- import itertools
- import json
-@@ -63,6 +65,13 @@
+@@ -63,6 +63,15 @@
  from third_party.nucleus.util import variantcall_utils
  from third_party.nucleus.util import vis
  
 +import pysam
 +
++from pathlib import Path
++VENV_PATH = Path.home() / "diss-code" / ".venv"
 +import sys
-+sys.path.append(VENV_PATH)
++sys.path.append(VENV_PATH / "lib" / "python3.10" / "site-packages")
 +import pyranges as pr
 +import shap
 +
  
  _ALLOW_EXECUTION_HARDWARE = [
      'auto',  # Default, no validation.
-@@ -223,6 +232,23 @@
+@@ -223,6 +232,33 @@
      ' small region.',
  )
  
@@ -33,6 +26,7 @@
 +    "Only needed when running in explain mode"
 +  ),
 +)
++
 +_GROUNDTRUTH_BED = flags.DEFINE_string(
 +  "truth_bed",
 +  None,
@@ -42,10 +36,19 @@
 +  ),
 +)
 +
++_EXPLAIN_P = flags.DEFINE_string(
++  "explain_proportion",
++  1,
++  (
++    "What proportion of suitable examples to explain."
++    "In range 0-1"
++  ),
++)
++
  
  class ExecutionHardwareError(Exception):
    pass
-@@ -557,8 +583,7 @@
+@@ -557,8 +593,7 @@
    n_batches = 0
    while True:
      try:
@@ -55,7 +58,7 @@
        if item is None:
          break
        (
-@@ -957,6 +982,52 @@
+@@ -957,6 +992,52 @@
    n_batches = 0
    start_time = time.time()
  
@@ -108,7 +111,7 @@
    for distributed_inputs in dist_dataset:
      (
          predictions_per_replica,
-@@ -997,6 +1068,77 @@
+@@ -997,6 +1078,77 @@
            else None
        )
  
@@ -126,7 +129,7 @@
 +        batch_images = batch_np[shap_batch_idxs]
 +        explanation = explainer(batch_images)
 +        np.savez(
-+          f"shap_batch{batch_no}_subbatch{shap_batches_counter}.npz",
++          f"shap_out/shap_batch{batch_no}_subbatch{shap_batches_counter}.npz",
 +          values=explanation.values,
 +          base_values=base_class_probs,
 +          data=batch_images,
@@ -162,7 +165,7 @@
 +          )
 +          predicted_label = np.argmax(predictions[idx])
 +          if true_label == 1 or predicted_label == 2:
-+            if np.random.choice([False, True]):
++            if np.random.choice([False, True], size=1, p=[1 - _EXPLAIN_P, _EXPLAIN_P]):
 +              shap_batch_idxs.append(idx)
 +              true_labels.append(true_label)
 +              predicted_labels.append(predicted_label)
