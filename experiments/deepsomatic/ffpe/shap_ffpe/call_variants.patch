@@ -7,7 +7,7 @@
 +from pathlib import Path
 +VENV_PATH = Path.home() / "diss-code" / ".venv"
 +import sys
-+sys.path.append(VENV_PATH / "lib" / "python3.10" / "site-packages")
++sys.path.append(str(VENV_PATH / "lib" / "python3.10" / "site-packages"))
 +import pyranges as pr
 +import shap
 +
@@ -36,9 +36,9 @@
 +  ),
 +)
 +
-+_EXPLAIN_P = flags.DEFINE_string(
++_EXPLAIN_P = flags.DEFINE_float(
 +  "explain_proportion",
-+  1,
++  0,
 +  (
 +    "What proportion of suitable examples to explain."
 +    "In range 0-1"
@@ -62,7 +62,7 @@
    n_batches = 0
    start_time = time.time()
  
-+  if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value:
++  if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value and _EXPLAIN_P.value:
 +    logging.info("Running in explain mode")
 +    vcf = pysam.VariantFile(_GROUNDTRUTH_VCF.value)
 +
@@ -165,7 +165,7 @@
 +          )
 +          predicted_label = np.argmax(predictions[idx])
 +          if true_label == 1 or predicted_label == 2:
-+            if np.random.choice([False, True], size=1, p=[1 - _EXPLAIN_P, _EXPLAIN_P]):
++            if np.random.choice([False, True], size=1, p=[1 - _EXPLAIN_P.value, _EXPLAIN_P.value]):
 +              shap_batch_idxs.append(idx)
 +              true_labels.append(true_label)
 +              predicted_labels.append(predicted_label)

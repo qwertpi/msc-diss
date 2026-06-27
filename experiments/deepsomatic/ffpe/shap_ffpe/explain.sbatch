@@ -10,6 +10,7 @@
 hostname
 date
 apptainer run --bind /usr/lib/locale/ /home/s2889856/diss-code/models/deepsomatic_1.10.0-gpu.sif cp /opt/deepvariant/bin/call_variants.zip .
+rm -rf runfiles
 unzip call_variants.zip runfiles/com_google_deepvariant/deepvariant/call_variants.py
 patch runfiles/com_google_deepvariant/deepvariant/call_variants.py call_variants.patch
 zip -rmq call_variants.zip runfiles/com_google_deepvariant/deepvariant/call_variants.py
