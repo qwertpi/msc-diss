@@ -24,3 +24,8 @@ Mutatis mutandis for other models and other data (for further pointers see in th
 The generic template for the benchmarking sbatch files and launch script. Not ran directly. This is the place where the resource requests of the slurm jobs can be altered.  This is also the place where the reference genome used can be changed if using BAMs aligned to a different one.
 ### experiments/\<MODEL\>/benchmark_\<MODEL\>.py
 Runs `benchmark_caller.py` and provides it with values to fill in the gaps in the template. Is ran at the command line to setup a model evaluation experiment. This is the place where the time limit on the prediction jobs can be modified. Configuring the data used does not require modifying the code as this configuration occurs through the already exposed command line arguments as previously demonstrated.
+### experiments/\<MODEL\>/\<DATA\>/shap_\<MODEL\>/
+SHAP feature attribution. Not yet made into a generic script like benchmarking.  
+`explain.sbatch` to run the model and the explanation. Caution: The job may keep on running if an error occurs, so it is advisable to keep an eye on the logs at least until the first batch of explanations occurs and saves.  
+`merge.sbatch` to combine the many small files of saved explanations produced into fewer larger files (partioned by variant type and error type).  
+`plot_shap_<PLOT_TYPE>.py` (`plot_<PLOT_TYPE>.sbatch`) to produce plots from the merged explanations.  
