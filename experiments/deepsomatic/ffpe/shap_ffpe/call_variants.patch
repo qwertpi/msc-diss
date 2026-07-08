@@ -58,38 +58,24 @@
        if item is None:
          break
        (
-@@ -957,6 +992,52 @@
+@@ -957,6 +992,38 @@
    n_batches = 0
    start_time = time.time()
  
++  vcf = pysam.VariantFile(_GROUNDTRUTH_VCF.value)
++  def is_in_vcf(chrom, start, end, alts):
++    # Iterate through all entries in VCF that occur at *any* position *inside* this range
++    for match in vcf.fetch(contig=chrom, start=start, end=end):
++      if (
++        match.start == start
++        and match.stop == end
++        and any((alt in match.alts for alt in alts))
++      ):
++        return True
++    return False
 +  if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value and _EXPLAIN_P.value:
 +    logging.info("Running in explain mode")
-+    vcf = pysam.VariantFile(_GROUNDTRUTH_VCF.value)
 +
-+    def is_in_vcf(chrom, start, end, alts):
-+      # Iterate through all entries in VCF that occur at *any* position *inside* this range
-+      for match in vcf.fetch(contig=chrom, start=start, end=end):
-+        if (
-+          match.start == start
-+          and match.stop == end
-+          and any((alt in match.alts for alt in alts))
-+        ):
-+          return True
-+      return False
-+
-+    # ADD
-+    bed = pr.read_bed(_GROUNDTRUTH_BED.value)
-+
-+    # ADD
-+    def is_in_bed(chrom, start, end):
-+      candidate_region = pr.from_dict(
-+        {"Chromosome": chrom, "Start": [start], "End": [end]}
-+      )
-+      rsp = candidate_region.set_intersect(bed)
-+      if len(rsp) != 1:
-+        return False
-+      rsp_dict = rsp.values()[0].loc[0]
-+      return rsp_dict["Start"] >= start and rsp_dict["End"] <= end
 +
 +    class TensorFlowToKeras(tf.keras.layers.Layer):
 +      def __init__(self, tf_graph):
@@ -111,7 +97,7 @@
    for distributed_inputs in dist_dataset:
      (
          predictions_per_replica,
-@@ -997,6 +1078,77 @@
+@@ -997,6 +1064,88 @@
            else None
        )
  
@@ -149,6 +135,17 @@
 +          variant_ends=variant_ends,
 +        )
 +        logging.info(f"Saved explanation {batch_no}, {shap_batches_counter}")
++
++      bed = pr.read_bed(_GROUNDTRUTH_BED.value)
++      def is_in_bed(chrom, start, end):
++        candidate_region = pr.from_dict(
++          {"Chromosome": chrom, "Start": [start], "End": [end]}
++        )
++        rsp = candidate_region.set_intersect(bed)
++        if len(rsp) != 1:
++          return False
++        rsp_dict = rsp.values()[0].loc[0]
++        return rsp_dict["Start"] >= start and rsp_dict["End"] <= end
 +
 +      if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value:
 +        for idx, variant_pb in enumerate(variants):
