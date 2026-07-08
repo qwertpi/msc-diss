@@ -126,6 +126,15 @@
 +
 +      def explain():
 +        logging.info(f"Explaining {len(shap_batch_idxs)} samples")
++        batch_np = images_in_batch.numpy()
++        # Background of 64 samples at evenly spaced indices
++        base_sample = batch_np[
++            np.linspace(0, len(batch_np), num=64, endpoint=False, dtype=int)
++        ]
++        explainer = shap.GradientExplainer(
++          (keras_model.input, keras_model.output), base_sample
++        )
++        base_class_probs = np.mean(keras_model(base_sample), axis=0)
 +        batch_images = batch_np[shap_batch_idxs]
 +        explanation = explainer(batch_images)
 +        np.savez(
@@ -142,15 +151,6 @@
 +        logging.info(f"Saved explanation {batch_no}, {shap_batches_counter}")
 +
 +      if _GROUNDTRUTH_VCF.value and _GROUNDTRUTH_BED.value:
-+        batch_np = images_in_batch.numpy()
-+        # Background of 64 samples at evenly spaced indices
-+        base_sample = batch_np[
-+            np.linspace(0, len(batch_np), num=64, endpoint=False, dtype=int)
-+        ]
-+        explainer = shap.GradientExplainer(
-+          (keras_model.input, keras_model.output), base_sample
-+        )
-+        base_class_probs = np.mean(keras_model(base_sample), axis=0)
 +        for idx, variant_pb in enumerate(variants):
 +          variant = variants_pb2.Variant.FromString(variant_pb)
 +          if not is_in_bed(

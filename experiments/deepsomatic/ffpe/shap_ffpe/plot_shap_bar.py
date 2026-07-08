@@ -66,9 +66,9 @@ for error_type in ("true_positives", "false_positives", "false_negatives"):
     # Set comprehension for de-duplication
     cohorts_names = {
         p.name.split("_batch", maxsplit=1)[0].split("shap_merged_", maxsplit=1)[1]
-        for p in Path.cwd().glob(f"shap_merged_{error_type}*.npz")
+        for p in Path.cwd().glob(f"shap_out/shap_merged_{error_type}*.npz")
     }
 
-    cohorts = {name.replace("_", " ").title().replace("Snv", "SNV"): Path.cwd().glob(f"shap_merged_{name}_batch*.npz") for name in cohorts_names}
+    cohorts = {name.replace("_", " ").title().replace("Snv", "SNV"): Path.cwd().glob(f"shap_out/shap_merged_{name}_batch*.npz") for name in cohorts_names}
     plot(cohorts, error_type, error_type.replace("_", " ").title())
     print("Done")

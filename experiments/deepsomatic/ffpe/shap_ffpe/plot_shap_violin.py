@@ -60,12 +60,12 @@ def plot(data_paths, output_name, title_name):
 # Set comprehension for de-duplication
 cohorts = {
     p.name.split("_batch", maxsplit=1)[0].split("shap_merged_", maxsplit=1)[1]
-    for p in Path.cwd().glob("shap_merged_*.npz")
+    for p in Path.cwd().glob("shap_out/shap_merged_*.npz")
 }
 
 for cohort in cohorts:
     plot(
-        Path.cwd().glob(f"shap_merged_{cohort}_batch*.npz"),
+        Path.cwd().glob(f"shap_out/shap_merged_{cohort}_batch*.npz"),
         cohort,
         cohort.replace("_", " ").title().replace("Snv", "SNV"),
     )

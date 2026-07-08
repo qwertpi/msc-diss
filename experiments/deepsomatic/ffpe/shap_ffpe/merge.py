@@ -161,18 +161,17 @@ class SHAPDataInner(AbstractSHAPData):
             self.save()
 
     def save(self):
-        print(f"Saving {self} batch {self.batches}")
-        # np.savez_compressed(
-        #     f"shap_merged_{self}_batch{self.batches}.npz",
-        #     values=self.values,
-        #     data=self.data,
-        #     base_values=self.base_values,
-        #     predicted_labels=self.predicted_labels,
-        #     predicted_variants=self.predicted_variants,
-        #     true_labels=self.true_labels,
-        #     variant_starts=self.variant_starts,
-        #     variant_ends=self.variant_ends,
-        # )
+        np.savez_compressed(
+            f"shap_out/shap_merged_{self}_batch{self.batches}.npz",
+            values=self.values,
+            data=self.data,
+            base_values=self.base_values,
+            predicted_labels=self.predicted_labels,
+            predicted_variants=self.predicted_variants,
+            true_labels=self.true_labels,
+            variant_starts=self.variant_starts,
+            variant_ends=self.variant_ends,
+        )
         self.batches += 1
         self.reset()
 
@@ -186,7 +185,7 @@ while True:
     j = 0
     while True:
         try:
-            npz = np.load(f"shap_batch{i}_subbatch{j}.npz")
+            npz = np.load(f"shap_out/shap_batch{i}_subbatch{j}.npz")
             num_examples += npz["values"].shape[0]
             for (
                 value,
@@ -271,13 +270,13 @@ for inner_data in false_negatives.inner_data.values():
     false_negatives_counts[str(inner_data).split("false_negatives_")[1]] = inner_data.num_examples
 
 for k, tp in true_positives_counts.items():
-    p = tp / (tp + false_positives_counts[k])
+    p = tp / (tp + false_positives_counts.get(k, 0))
     print(f"Precision: {k}: {p}")
-    r = tp / (tp + false_negatives_counts[k])
+    r = tp / (tp + false_negatives_counts.get(k, 0))
     print(f"Recall: {k}: {r}")
-    f1 = 2 * tp / (2 * tp + false_positives_counts[k] + false_negatives_counts[k])
+    f1 = 2 * tp / (2 * tp + false_positives_counts.get(k, 0) + false_negatives_counts.get(k, 0))
     print(f"F1: {k}: {f1}")
-# for outer_data in (true_positives, false_positives, false_negatives):
-#     for inner_data in outer_data.inner_data.values():
-#         print(f"{inner_data.num_examples} in {inner_data}")
+for outer_data in (true_positives, false_positives, false_negatives):
+    for inner_data in outer_data.inner_data.values():
+        print(f"{inner_data.num_examples} in {inner_data}")
 
