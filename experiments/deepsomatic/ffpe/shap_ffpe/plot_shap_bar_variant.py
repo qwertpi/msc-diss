@@ -19,12 +19,12 @@ FEATURE_NAMES = [
 
 def plot(cohorts, output_name, title_name):
     print(f"Plotting {title_name}")
-    values = []
-    data = []
-    base_values = []
     cohorts_explanations = {}
 
     for cohort_name, data_paths in cohorts.items():
+        values = []
+        data = []
+        base_values = []
         for data_path in data_paths:
             npz = np.load(data_path)
             flattened_values = npz["values"].reshape(

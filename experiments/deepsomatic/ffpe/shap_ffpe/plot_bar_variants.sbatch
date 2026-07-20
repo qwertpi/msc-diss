@@ -9,6 +9,6 @@
 
 hostname
 date
-uv run plot_shap_bar.py
+uv run plot_shap_bar_variant.py
 date
 echo "$Done"
