@@ -19,7 +19,7 @@ echo "Merging VCFs"
 # --naive-force tells it it can blindly concatenate them
 # without the overhead of checking they come from the same source
 apptainer run ${BCFTOOLS_BIN} bcftools concat \
--f /home/s2889856/diss-code/experiments/clairs-to/baseline_v2/indel_vcfs.txt \
+-f /home/s2889856/diss-code/experiments/clairs-to/ffpe/baseline/indel_vcfs.txt \
 --naive-force \
 --threads ${SLURM_CPUS_PER_TASK} \
 -o ${PREDICTED_VCF}
