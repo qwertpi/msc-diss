@@ -37,7 +37,7 @@ def main(
     tumour_bam = make_absolute_path(tumour_bam_str)
 
     experiment_path = ROOT / "experiments" / "deepsomatic" / experiment_path
-    # (experiment_path / "workdir").mkdir(parents=True)
+    (experiment_path / "workdir").mkdir(parents=True)
     pile_ups_data_path = (
         experiment_path / "workdir" / "make_examples_somatic.tfrecord@8.gz"
     )
