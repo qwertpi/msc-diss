@@ -1,3 +1,22 @@
+# Investigating the power of deep learning for predicting breast cancer from whole slide images
+A Master's dissertation in partial requirement for a Computer Science MSc at the University of Edinburgh, supervised by Professor Ajitha Rajan, Doctor Nikolaos Strepis, and Professor Andrew Stubbs.
+
+## Abstract
+The deep-learning models DeepSomatic and ClairS-TO have been introduced for the purpose of filtering out sequencing errors and ordinary genetic variation (germline variants) in order to isolate genetic signatures of cancer (somatic variants) from tumour biopsies without the need for a normal biopsy (tumour-only variant calling) but are designed (DeepSomatic predominantly, and ClairS-TO entirely) for fresh (FF) tissue rather than archived (FFPE) tissue. Whereas, the need to analyse tumours without a normal mainly occurs for archived tissue. Moreover, the internal mechanics of the models are not known on any input data and deep learning models can fail in surprising contexts due to unintuitive internal mechanics.
+
+By subjecting DeepSomatic’s Illumina FF and FFPE models to domain shift between FF and FFPE data we begin to simultaneously uncover how stable the models are and what the differences between the mechanics of the FF and FFPE models might be. We strengthen these analyses by comparing the performance before and after the domain shift between subgroups of data, and by applying the SHAP feature attribution method to compare the importance of the input features to the predictions before and after domain shift. Our determination of model stability has immediate impact. Our insights into the differences picked up by the DeepSomatic FFPE model could help to focus the direction of future efforts to develop competing FFPE aware somatic variant callers.
+
+The FFPE insights are our most significant contribution. However, taking advantage
+of the flexibility of our code, we also apply our methods to DeepSomatic and ClairS-
+TO to provide some new details in the debate on whether the lower error rate in the
+computational assembly of reads (higher mapping quality) but higher error rate of
+the sequencing chemistry of the reads themselves (lower base quality) of long-read
+sequencing methods compared to short-read sequences methods is overall preferable
+for somatic variant calling.
+
+## Copyright
+Copyright © 2026 Rory Sharp All rights reserved.
+
 ## Usage
 ### Setup
 #### Install global pre-requisites
